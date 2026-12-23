@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 270" width="1000" height="270" role="img">
+<title>센서선 4가닥 → 순정 하네스에 밀착 → 전체를 테사 테이프로 보호</title>
+<rect width="1000" height="270" rx="16" fill="#101924"/>
+<g text-anchor="middle" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans KR,sans-serif" font-size="20" fill="#f4f8ff">
+<g transform="translate(170 120)">
+<rect x="-78" y="-19" width="156" height="38" rx="16" fill="#253448" stroke="#94caff"/>
+<circle transform="translate(-54 0)" r="13" fill="#f5c775"/><circle transform="translate(-18 0)" r="13" fill="#f5c775"/><circle transform="translate(18 0)" r="13" fill="#f5c775"/><circle transform="translate(54 0)" r="13" fill="#f5c775"/>
+
+<text y="117">센서선 4가닥</text></g>
+<g transform="translate(500 120)">
+<circle r="56" fill="#253448" stroke="#94caff" stroke-width="3"/>
+<circle cx="31" r="13" transform="rotate(0)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(60)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(120)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(180)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(240)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(300)" fill="#657b95"/><circle r="13" fill="#657b95"/>
+<circle transform="rotate(-39) translate(0 -71)" r="13" fill="#f5c775"/><circle transform="rotate(-13) translate(0 -71)" r="13" fill="#f5c775"/><circle transform="rotate(13) translate(0 -71)" r="13" fill="#f5c775"/><circle transform="rotate(39) translate(0 -71)" r="13" fill="#f5c775"/>
+
+<text y="117">순정 하네스에 밀착</text></g>
+<g transform="translate(830 120)">
+<circle r="56" fill="#253448" stroke="#94caff" stroke-width="3"/>
+<circle cx="31" r="13" transform="rotate(0)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(60)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(120)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(180)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(240)" fill="#657b95"/><circle cx="31" r="13" transform="rotate(300)" fill="#657b95"/><circle r="13" fill="#657b95"/>
+<circle transform="rotate(-39) translate(0 -71)" r="13" fill="#f5c775"/><circle transform="rotate(-13) translate(0 -71)" r="13" fill="#f5c775"/><circle transform="rotate(13) translate(0 -71)" r="13" fill="#f5c775"/><circle transform="rotate(39) translate(0 -71)" r="13" fill="#f5c775"/>
+<path d="M-69 -59 A91 91 0 0 1 69 -59 C95 -23 62 64 0 65 C-62 64 -95 -23 -69 -59Z" fill="none" stroke="#7fe4cd" stroke-width="9"/>
+<text y="117">전체를 테사 테이프로 보호</text></g>
+<path d="M309 113h52m-14 -14 14 14 -14 14M639 113h52m-14 -14 14 14 -14 14" fill="none" stroke="#ced9e7" stroke-width="4"/>
+</g></svg>

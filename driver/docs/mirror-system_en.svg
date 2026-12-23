@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="656" viewBox="0 0 1000 656" role="img" aria-labelledby="title desc">
+<title id="title">IONIQ 5 N mirror control and feedback</title>
+<desc id="desc">The driver sends CAN commands to the OEM motor controller. Each board reads its local sensors and the passenger sends readings over ESP-NOW.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ced9e7" d="M0 0L10 5 0 10Z"/></marker>
+  <marker id="radio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#f5c775" d="M0 0L10 5 0 10Z"/></marker>
+  <style>
+    text{font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-anchor:middle;font-size:20px;fill:#f4f8ff}
+    .head{font-size:23px;font-weight:700}
+    .note{fill:#cbd9e9;font-size:19px}
+    .wire{fill:none;stroke:#ced9e7;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}
+    .rf{fill:none;stroke:#f5c775;stroke-width:2.8;stroke-dasharray:8 5;marker-end:url(#radio)}
+    .box{fill:#253448;stroke:#657b95;stroke-width:1.5}
+    .blue{fill:#94caff}.mint{fill:#7fe4cd}.gold{fill:#f5c775}
+  </style>
+</defs>
+<rect width="1000" height="656" rx="16" fill="#101924"/>
+<rect x="24" y="493" width="460" height="139" rx="12" fill="#14283d" stroke="#477bac"/>
+<rect x="516" y="493" width="460" height="139" rx="12" fill="#112e30" stroke="#388878"/>
+<rect x="35" y="24" width="404" height="56" rx="10" class="box"/>
+<text x="237" y="60">Gear · Mirror selector · Direction pad</text>
+<path class="wire" d="M175 80V144"/>
+<text x="245" y="118" class="note">Vehicle CAN</text>
+<rect x="35" y="146" width="280" height="114" rx="12" fill="#163351" stroke="#68aff9" stroke-width="2"/>
+<text x="175" y="181" class="head blue">Driver controller</text>
+<text x="175" y="211">ESP32-S3</text>
+<text x="175" y="240" class="note">Targets, control and trim</text>
+<rect x="685" y="146" width="280" height="114" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="2"/>
+<text x="825" y="181" class="head mint">Passenger module</text>
+<text x="825" y="211">ESP32-S3</text>
+<text x="825" y="240" class="note">Sensors and power</text>
+<text x="500" y="125" class="head gold">ESP-NOW</text>
+<text x="500" y="161">Mode and schedule</text>
+<path class="rf" d="M323 178H677"/>
+<path class="rf" d="M677 222H323"/>
+<text x="500" y="252">Readings and timestamp</text>
+<path class="wire" d="M257 260V315H500V349"/>
+<text x="400" y="303" class="note">CAN command</text>
+<rect x="350" y="351" width="300" height="62" rx="10" class="box"/>
+<text x="500" y="390" class="head">OEM mirror module</text>
+<path class="wire" d="M440 413V452H362V543"/>
+<path class="wire" d="M560 413V452H638V543"/>
+<text x="500" y="459" class="note">Motor drive</text>
+
+<text x="240" y="528" class="head blue">Driver mirror</text>
+<text x="730" y="528" class="head mint">Passenger mirror</text>
+<path class="wire" d="M145 546V262"/>
+<path class="wire" d="M855 546V262"/>
+<g class="box">
+<rect x="44" y="546" width="202" height="66" rx="9"/>
+<rect x="260" y="546" width="204" height="66" rx="9"/>
+<rect x="536" y="546" width="204" height="66" rx="9"/>
+<rect x="754" y="546" width="202" height="66" rx="9"/>
+</g>
+<text x="145" y="587">H/V sensors</text>
+<text x="362" y="587">Mirror motor</text>
+<text x="638" y="587">Mirror motor</text>
+<text x="855" y="587">H/V sensors</text>
+<rect x="38" y="363" width="214" height="38" fill="#101924"/>
+<rect x="748" y="363" width="214" height="38" fill="#101924"/>
+<text x="145" y="389" class="note">Sensor voltage</text>
+<text x="855" y="389" class="note">Sensor voltage</text>
+</svg>

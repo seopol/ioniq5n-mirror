@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="502" viewBox="0 0 1000 502" role="img" aria-labelledby="title">
+<title id="title">무드등 LIN 활동에 따른 보조석 전원 유지와 차단</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ced9e7" d="M0 0L10 5 0 10Z"/></marker>
+  <marker id="radio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#f5c775" d="M0 0L10 5 0 10Z"/></marker>
+  <style>
+    text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-anchor:middle;font-size:20px;fill:#f4f8ff}
+    .head{font-size:23px;font-weight:700}
+    .note{fill:#cbd9e9;font-size:19px}
+    .wire{fill:none;stroke:#ced9e7;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}
+    .rf{fill:none;stroke:#f5c775;stroke-width:2.8;stroke-dasharray:8 5;marker-end:url(#radio)}
+    .box{fill:#253448;stroke:#657b95;stroke-width:1.5}
+    .blue{fill:#94caff}.mint{fill:#7fe4cd}.gold{fill:#f5c775}
+  </style>
+</defs>
+<rect width="1000" height="502" rx="16" fill="#101924"/>
+<rect x="240" y="23" width="520" height="88" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="500" y="59" class="head ">보조석 도어 스피커 무드등 LIN</text>
+<text x="500" y="91" class="note">D51 커넥터 2번 핀</text>
+<path class="wire" d="M335 112V136H184V172"/>
+<rect x="34" y="175" width="300" height="88" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="184" y="211" class="head ">LIN 트랜시버</text>
+<text x="184" y="243" class="note">TJA1021</text>
+<rect x="666" y="175" width="300" height="88" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="816" y="211" class="head mint">보조석 ESP32-S3</text>
+<text x="816" y="243" class="note">하드웨어 펄스 카운터</text>
+<path class="wire" d="M335 193H662"/>
+<text x="500" y="178" class="">RXD · LIN 활동 감시</text>
+<path class="wire" d="M665 246H338"/>
+<text x="500" y="233" class="">SLP_N · 슬립 요청</text>
+<path class="wire" d="M184 264V388"/>
+<text x="329" y="317" class="note">INH · 슬립 및 기상</text>
+<rect x="34" y="391" width="300" height="88" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="184" y="427" class="head ">외부 전원 제어 회로</text>
+<text x="184" y="459" class="note">PhotoMOS</text>
+<rect x="391" y="391" width="218" height="88" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="500" y="427" class="head blue">벅 컨버터</text>
+<text x="500" y="459" class="note">12V → 5V</text>
+<path class="wire" d="M335 435H388"/>
+<text x="362" y="380" class="gold">전원 유지 · 차단</text>
+<rect x="666" y="404" width="300" height="62" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="816" y="443" class="head ">차량 상시전원</text>
+<path class="wire" d="M665 435H612"/>
+<path class="wire" d="M500 390V346H816V266"/>
+<text x="653" y="332" class="blue">보드 전원 5V</text>
+</svg>

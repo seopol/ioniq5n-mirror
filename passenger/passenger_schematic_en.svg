@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1110" viewBox="0 0 1620 1110"><title>IONIQ 5 N passenger mirror sensor module — as-built schematic</title><desc>As-built schematic: OEM ambient-light LIN Y harness, TJA1021 activity sensing, TLP222A buck power control and ESP32-S3 ADC input. Based on confirmed wiring and firmware.</desc>
+<rect x="0" y="0" width="1620" height="1110" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5" />
+<text x="35" y="51" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#17212e">IONIQ 5 N  |  Passenger mirror sensor module</text>
+<text x="35" y="85" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#526272">Passenger sensor module · LIN wake / power cut · ESP-NOW · 2-axis ADC</text>
+<rect x="1240" y="23" width="345" height="46" rx="7" fill="#e8f3ed" stroke="#a5c9b2" stroke-width="1.5" />
+<text x="1412" y="52" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#2e7050">As-built schematic · Rev. 1.0</text>
+<rect x="35" y="112" width="550" height="270" rx="12" fill="#f7fafb" stroke="#bac6cf" stroke-width="1.5" />
+<text x="55" y="148" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17212e">1. OEM ambient-light Y harness</text>
+<line x1="55" y1="161" x2="565" y2="161" stroke="#bac6cf" stroke-width="1" stroke-linecap="round" />
+<rect x="55" y="190" width="92" height="144" rx="4" fill="#fff" stroke="#263645" stroke-width="1.5" />
+<text x="101" y="216" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#17212e">Vehicle</text>
+<text x="101" y="239" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#526272">connector</text>
+<rect x="450" y="190" width="113" height="144" rx="4" fill="#fff" stroke="#263645" stroke-width="1.5" />
+<text x="507" y="216" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#17212e">OEM</text>
+<text x="507" y="239" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#17212e">lamp</text>
+<line x1="147" y1="223" x2="450" y2="223" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="241" cy="223" r="4" fill="#b34a2e"/>
+<text x="160" y="214" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#b34a2e">+12V BAT</text>
+<line x1="241" y1="223" x2="241" y2="237" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<line x1="241" y1="237" x2="349" y2="237" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<rect x="285" y="230" width="55" height="14" rx="0" fill="#fff" stroke="#b34a2e" stroke-width="1.6" />
+<text x="312" y="241" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" fill="#526272">F1</text>
+<text x="357" y="242" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#b34a2e">+12V_F</text>
+<line x1="147" y1="267" x2="450" y2="267" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="241" cy="267" r="4" fill="#126e87"/>
+<text x="160" y="258" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#126e87">LIN</text>
+<line x1="241" y1="267" x2="241" y2="281" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<line x1="241" y1="281" x2="349" y2="281" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="357" y="286" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#126e87">LIN_BUS</text>
+<line x1="147" y1="310" x2="450" y2="310" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="241" cy="310" r="4" fill="#435361"/>
+<text x="160" y="301" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#435361">GND</text>
+<line x1="241" y1="310" x2="241" y2="324" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="241" y1="324" x2="349" y2="324" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<text x="357" y="329" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#435361">GND</text>
+<text x="57" y="360" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#526272">F1: 500mA fuse on the module supply branch</text>
+<rect x="605" y="112" width="980" height="270" rx="12" fill="#f7fafb" stroke="#bac6cf" stroke-width="1.5" />
+<text x="625" y="148" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17212e">2. LIN wake-up and buck power switching</text>
+<line x1="625" y1="161" x2="1565" y2="161" stroke="#bac6cf" stroke-width="1" stroke-linecap="round" />
+<rect x="870" y="177" width="295" height="177" rx="5" fill="#fff" stroke="#263645" stroke-width="1.5" />
+<text x="1017" y="198" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17212e">U2  TLP222A PhotoMOS</text>
+<line x1="630" y1="225" x2="870" y2="225" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<text x="630" y="217" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#b34a2e">+12V_F</text>
+<line x1="870" y1="225" x2="945" y2="225" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="945" cy="225" r="4" fill="#b34a2e"/>
+<circle cx="1090" cy="225" r="4" fill="#b34a2e"/>
+<line x1="1090" y1="225" x2="1210" y2="225" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<line x1="945" y1="225" x2="1009" y2="225" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1009" y1="225" x2="1080" y2="209" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<text x="939" y="250" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#526272">4</text>
+<text x="1095" y="250" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#526272">3</text>
+<text x="1017" y="270" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#526272">NO contact (PhotoMOS)</text>
+<line x1="630" y1="315" x2="665" y2="315" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="630" y="307" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#126e87">INH</text>
+<line x1="665" y1="315" x2="731.5" y2="315" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<rect x="731.5" y="307" width="52" height="16" rx="0" fill="none" stroke="#126e87" stroke-width="2" />
+<line x1="783.5" y1="315" x2="850" y2="315" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="757.5" y="300" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#126e87">R1  2kΩ</text>
+<line x1="850" y1="315" x2="972" y2="315" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="890" y="305" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#526272">1</text>
+<path d="M 972 302 L 972 328 L 995 315 Z" fill="#126e87" stroke="#126e87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="999" y1="301" x2="999" y2="329" stroke="#126e87" stroke-width="2" stroke-linecap="round" />
+<line x1="999" y1="315" x2="1140" y2="315" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="1115" y="305" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#526272">2</text>
+<line x1="1140" y1="315" x2="1140" y2="327" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1128" y1="327" x2="1152" y2="327" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1132" y1="332" x2="1148" y2="332" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1136" y1="337" x2="1144" y2="337" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<path d="M 975 296 L 1005 280 M 993 298 L 1024 282" fill="none" stroke="#526272" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="1013" y="296" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#526272">Optical</text>
+<rect x="1210" y="194" width="195" height="96" rx="4" fill="#fff" stroke="#263645" stroke-width="1.5" />
+<text x="1307" y="221" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17212e">U3 DC-DC BUCK</text>
+<text x="1223" y="246" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17212e">VIN+</text>
+<text x="1392" y="246" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="600" text-anchor="end" fill="#b34a2e">+5V</text>
+<line x1="1405" y1="225" x2="1550" y2="225" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<text x="1550" y="217" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#b34a2e">+5V</text>
+<line x1="1307" y1="290" x2="1307" y2="311" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1307" y1="311" x2="1307" y2="323" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1295" y1="323" x2="1319" y2="323" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1299" y1="328" x2="1315" y2="328" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1303" y1="333" x2="1311" y2="333" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<text x="1360" y="335" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#526272">12V → 5V</text>
+<text x="630" y="374" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#17212e">INH HIGH → PhotoMOS ON → module powered  |  INH released → power cut</text>
+<rect x="35" y="400" width="760" height="500" rx="12" fill="#f7fafb" stroke="#bac6cf" stroke-width="1.5" />
+<text x="55" y="436" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17212e">3. LIN transceiver / firmware GPIO</text>
+<line x1="55" y1="449" x2="775" y2="449" stroke="#bac6cf" stroke-width="1" stroke-linecap="round" />
+<rect x="270" y="493" width="248" height="282" rx="4" fill="#fff" stroke="#263645" stroke-width="1.5" />
+<text x="394" y="521" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#17212e">U1  TJA1021BT/0Z</text>
+<text x="394" y="544" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#526272">LIN transceiver</text>
+<line x1="85" y1="575" x2="270" y2="575" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="270" cy="575" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="280" y="567" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#17212e">6  LIN</text>
+<text x="85" y="567" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#126e87">LIN_BUS</text>
+<line x1="85" y1="628" x2="270" y2="628" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="270" cy="628" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="280" y="620" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#17212e">7  VBAT</text>
+<text x="85" y="620" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#b34a2e">+12V_F</text>
+<line x1="85" y1="681" x2="270" y2="681" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="270" cy="681" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="280" y="673" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#17212e">3  WAKE_N</text>
+<text x="85" y="673" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#b34a2e">+12V_F</text>
+<line x1="85" y1="734" x2="270" y2="734" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="270" cy="734" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="280" y="726" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#17212e">5  GND</text>
+<text x="85" y="726" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#435361">GND</text>
+<line x1="85" y1="734" x2="85" y2="746" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="73" y1="746" x2="97" y2="746" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="77" y1="751" x2="93" y2="751" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="81" y1="756" x2="89" y2="756" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="518" y1="575" x2="766" y2="575" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="518" cy="575" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="507" y="567" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#17212e">RXD  1</text>
+<text x="766" y="567" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#126e87">RXD</text>
+<line x1="518" y1="628" x2="766" y2="628" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="518" cy="628" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="507" y="620" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#17212e">SLP_N  2</text>
+<text x="766" y="620" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#126e87">SLP_N</text>
+<line x1="518" y1="681" x2="766" y2="681" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="518" cy="681" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="507" y="673" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#17212e">INH  8</text>
+<text x="766" y="673" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#126e87">INH</text>
+<line x1="518" y1="734" x2="766" y2="734" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="518" cy="734" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="507" y="726" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#17212e">TXD  4</text>
+<text x="766" y="726" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#126e87">TXD HIGH</text>
+<circle cx="621" cy="575" r="4" fill="#126e87"/>
+<line x1="621" y1="506" x2="621" y2="521.5" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<rect x="613" y="521.5" width="16" height="38" rx="0" fill="none" stroke="#126e87" stroke-width="2" />
+<line x1="621" y1="559.5" x2="621" y2="575" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="637" y="545.5" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#126e87">R2  4.7kΩ</text>
+<text x="621" y="498" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#b34a2e">+3V3</text>
+<line x1="85" y1="805" x2="166" y2="805" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<text x="85" y="797" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#b34a2e">+12V_F</text>
+<line x1="166" y1="805" x2="166" y2="828" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="154" y1="828" x2="178" y2="828" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="154" y1="835" x2="178" y2="835" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="166" y1="835" x2="166" y2="849" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="166" y1="849" x2="166" y2="861" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="154" y1="861" x2="178" y2="861" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="158" y1="866" x2="174" y2="866" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="162" y1="871" x2="170" y2="871" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<text x="183" y="839" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">C1 100nF</text>
+<circle cx="166" cy="805" r="4" fill="#263645"/>
+<text x="300" y="814" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">WAKE_N: tied to VBAT · R2: 3.3V pull-up</text>
+<text x="300" y="841" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">TXD held HIGH (wiring detail omitted)</text>
+<text x="300" y="868" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">RXD = PCNT input / no LIN transmission</text>
+<rect x="815" y="400" width="770" height="500" rx="12" fill="#f7fafb" stroke="#bac6cf" stroke-width="1.5" />
+<text x="835" y="436" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17212e">4. ESP32-S3 / position sensor ADC</text>
+<line x1="835" y1="449" x2="1565" y2="449" stroke="#bac6cf" stroke-width="1" stroke-linecap="round" />
+<rect x="837" y="485" width="180" height="258" rx="4" fill="#fff" stroke="#263645" stroke-width="1.5" />
+<text x="927" y="515" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#17212e">J2 Position sensor</text>
+<text x="927" y="542" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#526272">OEM actuator</text>
+<rect x="1370" y="477" width="193" height="382" rx="4" fill="#fff" stroke="#263645" stroke-width="1.5" />
+<text x="1467" y="505" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17212e">U4 ESP32-S3</text>
+<text x="1467" y="527" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#526272">5V input board</text>
+<line x1="1017" y1="563" x2="1110" y2="563" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<text x="1110" y="555" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#b34a2e">+3V3</text>
+<text x="1007" y="556" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#17212e">VCC</text>
+<circle cx="1017" cy="563" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<circle cx="1017" cy="608" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="1007" y="600" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#17212e">H</text>
+<line x1="1017" y1="608" x2="1121.5" y2="608" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<rect x="1121.5" y="600" width="52" height="16" rx="0" fill="none" stroke="#126e87" stroke-width="2" />
+<line x1="1173.5" y1="608" x2="1278" y2="608" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="1147.5" y="593" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#126e87">R3  1kΩ</text>
+<line x1="1278" y1="608" x2="1370" y2="608" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="1370" cy="608" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="1381" y="601" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#17212e">GPIO6  H</text>
+<line x1="1278" y1="608" x2="1278" y2="631" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1266" y1="631" x2="1290" y2="631" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1266" y1="638" x2="1290" y2="638" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1278" y1="638" x2="1278" y2="652" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1278" y1="652" x2="1278" y2="664" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1266" y1="664" x2="1290" y2="664" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1270" y1="669" x2="1286" y2="669" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1274" y1="674" x2="1282" y2="674" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<text x="1295" y="642" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">C2 100nF</text>
+<circle cx="1278" cy="608" r="4" fill="#263645"/>
+<circle cx="1017" cy="706" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="1007" y="698" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#17212e">V</text>
+<line x1="1017" y1="706" x2="1121.5" y2="706" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<rect x="1121.5" y="698" width="52" height="16" rx="0" fill="none" stroke="#126e87" stroke-width="2" />
+<line x1="1173.5" y1="706" x2="1278" y2="706" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="1147.5" y="691" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#126e87">R4  1kΩ</text>
+<line x1="1278" y1="706" x2="1370" y2="706" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="1370" cy="706" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="1381" y="699" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#17212e">GPIO5  V</text>
+<line x1="1278" y1="706" x2="1278" y2="729" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1266" y1="729" x2="1290" y2="729" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1266" y1="736" x2="1290" y2="736" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1278" y1="736" x2="1278" y2="750" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1278" y1="750" x2="1278" y2="762" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1266" y1="762" x2="1290" y2="762" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1270" y1="767" x2="1286" y2="767" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1274" y1="772" x2="1282" y2="772" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<text x="1295" y="740" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">C3 100nF</text>
+<circle cx="1278" cy="706" r="4" fill="#263645"/>
+<line x1="1017" y1="735" x2="1060" y2="735" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<text x="1007" y="728" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#17212e">GND</text>
+<line x1="1060" y1="735" x2="1060" y2="747" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1048" y1="747" x2="1072" y2="747" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1052" y1="752" x2="1068" y2="752" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1056" y1="757" x2="1064" y2="757" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1430" y1="454" x2="1430" y2="477" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<text x="1430" y="446" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#b34a2e">+5V</text>
+<line x1="1510" y1="454" x2="1510" y2="477" stroke="#b34a2e" stroke-width="2.4" stroke-linecap="round" />
+<text x="1510" y="446" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#b34a2e">+3V3</text>
+<text x="1510" y="560" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#526272">3.3V OUT</text>
+<line x1="1200" y1="805" x2="1370" y2="805" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="1200" y="797" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#126e87">RXD</text>
+<circle cx="1370" cy="805" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="1381" y="798" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#17212e">GPIO10</text>
+<line x1="1200" y1="836" x2="1370" y2="836" stroke="#126e87" stroke-width="2.4" stroke-linecap="round" />
+<text x="1200" y="828" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#126e87">SLP_N</text>
+<circle cx="1370" cy="836" r="3.5" fill="#fff" stroke="#263645" stroke-width="1.5"/>
+<text x="1381" y="829" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#17212e">GPIO9</text>
+<text x="1467" y="765" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#526272">GPIO21: status LED</text>
+<line x1="1467" y1="859" x2="1467" y2="867" stroke="#263645" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1467" y1="867" x2="1467" y2="879" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1455" y1="879" x2="1479" y2="879" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1459" y1="884" x2="1475" y2="884" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<line x1="1463" y1="889" x2="1471" y2="889" stroke="#435361" stroke-width="2.4" stroke-linecap="round" />
+<text x="838" y="868" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#526272">ADC input: 1kΩ series resistor + 100nF filter</text>
+<rect x="35" y="922" width="1550" height="150" rx="10" fill="#f7fafb" stroke="#bac6cf" stroke-width="1.5" />
+<text x="55" y="952" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#17212e">Circuit notes</text>
+<text x="55" y="979" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#17212e">• Matching net labels and GND are electrically connected. The mirror motor and OEM motor control circuit are separate.</text>
+<text x="55" y="1007" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#17212e">• Firmware: GPIO6 (H), GPIO5 (V), GPIO10 (RXD), GPIO9 (SLP_N), GPIO21 (status LED). Based on the installed module.</text>
+<text x="55" y="1035" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#9b6408">• This documents a personal DIY build; automotive transient protection, component ratings, inrush current and functional safety certification are not validated.</text>
+<text x="35" y="1092" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#526272">IONIQ 5 N mirror position control · Passenger module   |   Rev. 1.0</text>
+<text x="1585" y="1092" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#526272">Datasheets: NXP TJA1021 / Toshiba TLP222A</text>
+</svg>

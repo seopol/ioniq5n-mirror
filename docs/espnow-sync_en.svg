@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="712" viewBox="0 0 1000 712" role="img" aria-labelledby="title">
+<title id="title">ESP-NOW synchronization and sleep schedule</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ced9e7" d="M0 0L10 5 0 10Z"/></marker>
+  <marker id="radio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#f5c775" d="M0 0L10 5 0 10Z"/></marker>
+  <style>
+    text{font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-anchor:middle;font-size:20px;fill:#f4f8ff}
+    .head{font-size:23px;font-weight:700}
+    .note{fill:#cbd9e9;font-size:19px}
+    .wire{fill:none;stroke:#ced9e7;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}
+    .rf{fill:none;stroke:#f5c775;stroke-width:2.8;stroke-dasharray:8 5;marker-end:url(#radio)}
+    .box{fill:#253448;stroke:#657b95;stroke-width:1.5}
+    .blue{fill:#94caff}.mint{fill:#7fe4cd}.gold{fill:#f5c775}
+  </style>
+</defs>
+<rect width="1000" height="712" rx="16" fill="#101924"/>
+<rect x="30" y="24" width="290" height="62" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="175" y="63" class="head blue">Driver controller</text>
+<rect x="680" y="24" width="290" height="62" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="825" y="63" class="head mint">Passenger module</text>
+<path d="M175 87V594" stroke="#68aff9" stroke-width="2"/>
+<path d="M825 87V594" stroke="#52ceba" stroke-width="2"/>
+<text x="500" y="131" class="gold">Sync  ·  Propose mode and next exchange time</text>
+<path class="rf" d="M177 146H821"/>
+<text x="500" y="263" class="gold">SampleAck  ·  Readings and RX/TX timestamps</text>
+<path class="rf" d="M823 278H179"/>
+<text x="500" y="395" class="gold">Commit  ·  Confirm clock offset and schedule</text>
+<path class="rf" d="M177 410H821"/>
+<text x="500" y="527" class="gold">CommitAck  ·  Confirm schedule applied</text>
+<path class="rf" d="M823 542H179"/>
+<rect x="599" y="171" width="352" height="50" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="775" y="203" class="">Measure both axes</text>
+<rect x="30" y="303" width="428" height="50" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="244" y="335" class="">Estimate round trip and clock offset</text>
+<rect x="520" y="435" width="450" height="50" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="745" y="467" class="">Calculate next wake-up in local time</text>
+<rect x="45" y="594" width="910" height="91" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="500" y="630" class="">Idle mode: allow radio sleep after transmission and acknowledgment</text>
+<text x="500" y="663" class="head">Resume at the next scheduled exchange</text>
+</svg>

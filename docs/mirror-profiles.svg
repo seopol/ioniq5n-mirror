@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="315" viewBox="0 0 1000 315" role="img" aria-labelledby="title">
+<title id="title">후진 진입과 해제에 따른 위치 전환 및 중앙 선택 시 복귀</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ced9e7" d="M0 0L10 5 0 10Z"/></marker>
+  <marker id="radio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#f5c775" d="M0 0L10 5 0 10Z"/></marker>
+  <style>
+    text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-anchor:middle;font-size:20px;fill:#f4f8ff}
+    .head{font-size:23px;font-weight:700}
+    .note{fill:#cbd9e9;font-size:19px}
+    .wire{fill:none;stroke:#ced9e7;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}
+    .rf{fill:none;stroke:#f5c775;stroke-width:2.8;stroke-dasharray:8 5;marker-end:url(#radio)}
+    .box{fill:#253448;stroke:#657b95;stroke-width:1.5}
+    .blue{fill:#94caff}.mint{fill:#7fe4cd}.gold{fill:#f5c775}
+  </style>
+</defs>
+<rect width="1000" height="315" rx="16" fill="#101924"/>
+<rect x="32" y="30" width="300" height="88" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="182" y="66" class="head blue">평상시 저장 위치</text>
+<text x="182" y="98" class="note">Normal</text>
+<rect x="668" y="30" width="300" height="88" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="818" y="66" class="head mint">후진 저장 위치</text>
+<text x="818" y="98" class="note">Reverse</text>
+<path class="wire" d="M340 50H660"/>
+<text x="500" y="39" class="">R 진입</text>
+<path class="wire" d="M660 99H340"/>
+<text x="500" y="89" class="">R 해제</text>
+<path class="wire" d="M818 119V197"/>
+<text x="634" y="165" class="gold">레버 중앙 선택 · 조건 충족 시</text>
+<rect x="668" y="200" width="300" height="62" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="818" y="239" class="head blue">P1 평상시 위치 복귀</text>
+<path class="wire" d="M660 231H340"/>
+<text x="500" y="216" class="note">복귀 완료</text>
+<rect x="32" y="200" width="300" height="62" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="182" y="239" class="head ">자동 제어 해제</text>
+</svg>

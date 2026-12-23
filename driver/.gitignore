@@ -1,0 +1,9 @@
+.pio/
+.vscode/
+__pycache__/
+*.pyc
+*.zip
+backups/
+.env*
+.DS_Store
+Thumbs.db

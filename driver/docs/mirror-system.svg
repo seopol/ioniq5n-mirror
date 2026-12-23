@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="656" viewBox="0 0 1000 656" role="img" aria-labelledby="title desc">
+<title id="title">아이오닉 5 N 미러 제어와 위치 피드백</title>
+<desc id="desc">운전석 제어기가 순정 모듈을 통해 양쪽 모터를 구동합니다. 각 위치센서는 같은 쪽 보드에 연결되며 보조석 측정값은 ESP-NOW로 운전석에 전달됩니다.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ced9e7" d="M0 0L10 5 0 10Z"/></marker>
+  <marker id="radio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#f5c775" d="M0 0L10 5 0 10Z"/></marker>
+  <style>
+    text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-anchor:middle;font-size:20px;fill:#f4f8ff}
+    .head{font-size:23px;font-weight:700}
+    .note{fill:#cbd9e9;font-size:19px}
+    .wire{fill:none;stroke:#ced9e7;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}
+    .rf{fill:none;stroke:#f5c775;stroke-width:2.8;stroke-dasharray:8 5;marker-end:url(#radio)}
+    .box{fill:#253448;stroke:#657b95;stroke-width:1.5}
+    .blue{fill:#94caff}.mint{fill:#7fe4cd}.gold{fill:#f5c775}
+  </style>
+</defs>
+<rect width="1000" height="656" rx="16" fill="#101924"/>
+<rect x="24" y="493" width="460" height="139" rx="12" fill="#14283d" stroke="#477bac"/>
+<rect x="516" y="493" width="460" height="139" rx="12" fill="#112e30" stroke="#388878"/>
+<rect x="35" y="24" width="404" height="56" rx="10" class="box"/>
+<text x="237" y="60">기어 · 미러 선택 레버 · 방향키</text>
+<path class="wire" d="M175 80V144"/>
+<text x="245" y="118" class="note">차량 CAN</text>
+<rect x="35" y="146" width="280" height="114" rx="12" fill="#163351" stroke="#68aff9" stroke-width="2"/>
+<text x="175" y="181" class="head blue">운전석 제어기</text>
+<text x="175" y="211">ESP32-S3</text>
+<text x="175" y="240" class="note">목표 위치 · 제어 · 보정</text>
+<rect x="685" y="146" width="280" height="114" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="2"/>
+<text x="825" y="181" class="head mint">보조석 센서 모듈</text>
+<text x="825" y="211">ESP32-S3</text>
+<text x="825" y="240" class="note">센서 측정 · 전원 관리</text>
+<text x="500" y="125" class="head gold">ESP-NOW</text>
+<text x="500" y="161">동작 모드 · 통신 예약</text>
+<path class="rf" d="M323 178H677"/>
+<path class="rf" d="M677 222H323"/>
+<text x="500" y="252">센서값 · 측정 시각</text>
+<path class="wire" d="M257 260V315H500V349"/>
+<text x="400" y="303" class="note">CAN 구동 명령</text>
+<rect x="350" y="351" width="300" height="62" rx="10" class="box"/>
+<text x="500" y="390" class="head">순정 미러 제어 모듈</text>
+<path class="wire" d="M440 413V452H362V543"/>
+<path class="wire" d="M560 413V452H638V543"/>
+<text x="500" y="459" class="note">모터 구동</text>
+
+<text x="240" y="528" class="head blue">운전석 미러</text>
+<text x="760" y="528" class="head mint">보조석 미러</text>
+<path class="wire" d="M145 546V262"/>
+<path class="wire" d="M855 546V262"/>
+<g class="box">
+<rect x="44" y="546" width="202" height="66" rx="9"/>
+<rect x="260" y="546" width="204" height="66" rx="9"/>
+<rect x="536" y="546" width="204" height="66" rx="9"/>
+<rect x="754" y="546" width="202" height="66" rx="9"/>
+</g>
+<text x="145" y="587">수평·수직 위치센서</text>
+<text x="362" y="587">미러 모터</text>
+<text x="638" y="587">미러 모터</text>
+<text x="855" y="587">수평·수직 위치센서</text>
+<rect x="38" y="363" width="214" height="38" fill="#101924"/>
+<rect x="748" y="363" width="214" height="38" fill="#101924"/>
+<text x="145" y="389" class="note">아날로그 위치 전압</text>
+<text x="855" y="389" class="note">아날로그 위치 전압</text>
+</svg>

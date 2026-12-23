@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="284" viewBox="0 0 1000 284" role="img" aria-labelledby="title">
+<title id="title">Position control using sensor voltage</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ced9e7" d="M0 0L10 5 0 10Z"/></marker>
+  <marker id="radio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#f5c775" d="M0 0L10 5 0 10Z"/></marker>
+  <style>
+    text{font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-anchor:middle;font-size:20px;fill:#f4f8ff}
+    .head{font-size:21px;font-weight:700}
+    .note{fill:#cbd9e9;font-size:19px}
+    .wire{fill:none;stroke:#ced9e7;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}
+    .rf{fill:none;stroke:#f5c775;stroke-width:2.8;stroke-dasharray:8 5;marker-end:url(#radio)}
+    .box{fill:#253448;stroke:#657b95;stroke-width:1.5}
+    .blue{fill:#94caff}.mint{fill:#7fe4cd}.gold{fill:#f5c775}
+  </style>
+</defs>
+<rect width="1000" height="284" rx="16" fill="#101924"/>
+<rect x="26" y="39" width="178" height="62" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="115" y="78" class="head ">Target (mV)</text>
+<rect x="259" y="39" width="212" height="62" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="365" y="78" class="head blue">Compare (mV)</text>
+<rect x="533" y="39" width="204" height="62" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="635" y="78" class="head blue">CAN command</text>
+<rect x="790" y="39" width="190" height="62" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="885" y="78" class="head ">Motor drive</text>
+<path class="wire" d="M205 70H255"/>
+<path class="wire" d="M472 70H529"/>
+<path class="wire" d="M738 70H786"/>
+<path class="wire" d="M885 102V204H745"/>
+<path class="wire" d="M531 204H365V105"/>
+<rect x="535" y="173" width="206" height="62" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="638" y="212" class="head mint">Read sensors</text>
+<text x="446" y="190" class="note">Actual (mV)</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="556" viewBox="0 0 1000 556" role="img" aria-labelledby="title">
+<title id="title">Passenger mirror position feedback and motor control</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ced9e7" d="M0 0L10 5 0 10Z"/></marker>
+  <marker id="radio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#f5c775" d="M0 0L10 5 0 10Z"/></marker>
+  <style>
+    text{font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-anchor:middle;font-size:20px;fill:#f4f8ff}
+    .head{font-size:23px;font-weight:700}
+    .note{fill:#cbd9e9;font-size:19px}
+    .wire{fill:none;stroke:#ced9e7;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}
+    .rf{fill:none;stroke:#f5c775;stroke-width:2.8;stroke-dasharray:8 5;marker-end:url(#radio)}
+    .box{fill:#253448;stroke:#657b95;stroke-width:1.5}
+    .blue{fill:#94caff}.mint{fill:#7fe4cd}.gold{fill:#f5c775}
+  </style>
+</defs>
+<rect width="1000" height="556" rx="16" fill="#101924"/>
+<rect x="32" y="36" width="284" height="88" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="174" y="72" class="head blue">Driver ESP32-S3</text>
+<text x="174" y="104" class="note">Targets and control</text>
+<rect x="684" y="36" width="284" height="88" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="826" y="72" class="head mint">Passenger ESP32-S3</text>
+<text x="826" y="104" class="note">Samples and scheduling</text>
+<text x="500" y="32" class="head gold">ESP-NOW</text>
+<path class="rf" d="M320 79H680"/>
+<text x="500" y="65" class="">Mode and next exchange</text>
+<path class="rf" d="M680 116H320"/>
+<text x="500" y="103" class="">Readings and timestamp</text>
+<path class="wire" d="M174 125V234"/>
+<text x="275" y="184" class="note">CAN command</text>
+<rect x="32" y="237" width="284" height="62" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="174" y="276" class="head ">OEM mirror module</text>
+<rect x="684" y="237" width="284" height="62" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="826" y="276" class="head ">LIN transceiver</text>
+<path class="wire" d="M826 236V127"/>
+<text x="907" y="184" class="note">RXD input</text>
+<rect x="77" y="371" width="846" height="155" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="500" y="408" class="head mint">Passenger mirror</text>
+<rect x="99" y="437" width="236" height="62" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="217" y="476" class="head ">Mirror motor</text>
+<rect x="639" y="437" width="252" height="62" rx="12" fill="#253448" stroke="#657b95" stroke-width="1.8"/>
+<text x="765" y="476" class="head ">H/V sensors</text>
+<path class="wire" d="M174 300V434"/>
+<text x="245" y="349" class="note">Motor drive</text>
+<path class="wire" d="M687 436V336H560V178H707V127"/>
+<text x="453" y="258" class="mint">Analog</text>
+<text x="453" y="289" class="mint">feedback</text>
+</svg>

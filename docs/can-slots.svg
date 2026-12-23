@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-labelledby="title">
+<title id="title">65 ms 간격의 좌우 CAN 교대 송신과 미러별 130 ms 주기</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ced9e7" d="M0 0L10 5 0 10Z"/></marker>
+  <marker id="radio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#f5c775" d="M0 0L10 5 0 10Z"/></marker>
+  <style>
+    text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-anchor:middle;font-size:20px;fill:#f4f8ff}
+    .head{font-size:23px;font-weight:700}
+    .note{fill:#cbd9e9;font-size:19px}
+    .wire{fill:none;stroke:#ced9e7;stroke-width:2.8;stroke-linejoin:round;marker-end:url(#arrow)}
+    .rf{fill:none;stroke:#f5c775;stroke-width:2.8;stroke-dasharray:8 5;marker-end:url(#radio)}
+    .box{fill:#253448;stroke:#657b95;stroke-width:1.5}
+    .blue{fill:#94caff}.mint{fill:#7fe4cd}.gold{fill:#f5c775}
+  </style>
+</defs>
+<rect width="1000" height="240" rx="16" fill="#101924"/>
+<rect x="28" y="27" width="134" height="88" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="95" y="63" class="head blue">운전석</text>
+<text x="95" y="95" class="note">0 ms</text>
+<path class="wire" d="M163 71h24"/>
+<rect x="190" y="27" width="134" height="88" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="257" y="63" class="head mint">보조석</text>
+<text x="257" y="95" class="note">65 ms</text>
+<path class="wire" d="M325 71h24"/>
+<rect x="352" y="27" width="134" height="88" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="419" y="63" class="head blue">운전석</text>
+<text x="419" y="95" class="note">130 ms</text>
+<path class="wire" d="M487 71h24"/>
+<rect x="514" y="27" width="134" height="88" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="581" y="63" class="head mint">보조석</text>
+<text x="581" y="95" class="note">195 ms</text>
+<path class="wire" d="M649 71h24"/>
+<rect x="676" y="27" width="134" height="88" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
+<text x="743" y="63" class="head blue">운전석</text>
+<text x="743" y="95" class="note">260 ms</text>
+<path class="wire" d="M811 71h24"/>
+<rect x="838" y="27" width="134" height="88" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
+<text x="905" y="63" class="head mint">보조석</text>
+<text x="905" y="95" class="note">325 ms</text>
+<path d="M95 130v12h324v-12" stroke="#94caff" fill="none" stroke-width="2"/>
+<text x="257" y="167" class="blue">운전석 간격 130 ms</text>
+<path d="M257 180v12h324v-12" stroke="#7fe4cd" fill="none" stroke-width="2"/>
+<text x="419" y="217" class="mint">보조석 간격 130 ms</text>
+<text x="795" y="161" class="head">좌우 교대 송신</text>
+<text x="795" y="194" class="note">65 ms마다 한쪽에 송신 기회</text>
+</svg>
