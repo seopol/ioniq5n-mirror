@@ -1,10 +1,10 @@
-# IONIQ 5 N Side Mirror Position Control
+# IONIQ 5 N – Automatic Reverse Mirror Tilt & Position Memory
 
 [한국어](README.md) · **English** · [Changelog](CHANGELOG.md#en)
 
 [In-car demonstration](#in-car-demonstration) · [First installation](#first-installation) · [User guide shortcuts](#user-guide-shortcuts) · [Which project do I need?](#which-project-do-i-need) · [Hardware references](#hardware-references)
 
-Use the factory mirror selector and reverse gear to move both mirrors to saved positions. The driver-side controller sends direction commands over CAN to the factory mirror module. Position sensors in both actuators tell the controller how far the mirrors have moved.
+A DIY side mirror retrofit for the Hyundai IONIQ 5 N that adds automatic reverse mirror tilt (mirror dip) and position memory. The system uses the factory mirror selector and reverse gear to move both mirrors to saved positions. The driver-side controller sends direction commands over CAN to the factory mirror module, using position sensor feedback from both actuators for precise return to saved positions.
 
 ## In-car demonstration
 
