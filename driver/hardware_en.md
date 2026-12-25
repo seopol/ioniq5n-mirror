@@ -162,7 +162,7 @@ Identify all three motor wires **before cutting any wires or removing the origin
 
 The two tables document the vehicle and actuators used for this build.
 
-A mating connector for the original three-pin actuator could not be obtained. Its three original motor wires were therefore soldered directly to the wiring of the new eight-pin connector, using the four motor terminals. The vehicle-side Y harnesses are OEM-style plug-in connections, but actuator replacement inside the mirror still requires additional sensor wires and soldering.
+A mating connector for the original three-pin actuator could not be obtained. I spliced the three original motor wires to the motor leads from the new eight-pin connector and soldered the wire joints. The vehicle-side Y harnesses are OEM-style plug-in connections, but actuator replacement inside the mirror still requires additional sensor wires and soldering.
 
 <img src="../docs/images/original-3pin-motor-connector.webp" width="440" alt="Original three-pin motor connector after actuator removal">
 

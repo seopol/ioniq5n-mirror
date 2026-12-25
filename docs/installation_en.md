@@ -18,7 +18,7 @@ Twisting the blade just under the exposed edge can leave visible dents. On this 
 
 ## Replacing the actuator
 
-Disconnect the original three-pin motor connector. Apart from the connector, the position-sensing actuators used on this car are identical in external shape to the original motor-only actuators, so they fit easily without mechanical modification. The vehicle-side harnesses plug into the factory connectors. Inside each mirror, I could not source a mating connector for the original plug, so I soldered the three motor wires directly to the motor terminals of the new eight-pin connector.
+Disconnect the original three-pin motor connector. Apart from the connector, the position-sensing actuators used on this car are identical in external shape to the original motor-only actuators, so they fit easily without mechanical modification. The vehicle-side harnesses plug into the factory connectors. Inside each mirror, I could not source a mating connector for the original plug, so I spliced the three original motor wires to the motor leads from the new eight-pin connector and soldered the wire joints.
 
 The common terminals differ between sides. Check the viewing direction and the correct row in the [pinout table](../driver/hardware_en.md). The circled numbers in the photos identify parts only.
 
