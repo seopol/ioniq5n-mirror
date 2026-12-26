@@ -224,7 +224,11 @@ The driver ADC takes seven readings per channel and uses the median. Passenger r
 
 Suppose the target is 1,500 mV. If the voltage is rising and usually rises another 40 mV after commands stop, stop sending at **1,460 mV**. Approaching from above with 30 mV of expected travel, stop at **1,530 mV**. Both moves are judged against the same 1,500 mV target. These values illustrate the principle.
 
-Calibration establishes the initial offset for each direction and a settling time. The controller adds any learned adjustment to the directional offset. **A correction improves the current move. Learning changes when the next move stops.** Neither changes the saved target.
+Calibration establishes the initial offset for each direction and a settling time. The controller adds any learned adjustment to the directional offset.
+
+**The design goal is for each axis to settle within tolerance on the first move.** Learning refines when the controller stops sending commands on subsequent moves.
+
+Final correction is a secondary step for improving accuracy. The controller briefly drives the motor only if the remaining error exceeds the tolerance after the mirror and sensor have settled. Neither learning nor correction changes the saved target.
 
 Each axis follows five steps.
 
