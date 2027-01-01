@@ -1,17 +1,21 @@
 # IONIQ 5 N Side Mirror Position Control — Driver Controller
 
-[한국어](README.md) · **English** · [Project home](../README_EN.md) · [Passenger module](../passenger/README_EN.md) · [Pinouts](../driver/hardware_en.md)
+[한국어](README.md) · **English** · [Project home](../README_EN.md) · [Passenger sensor transmitter](../passenger/README_EN.md) · [Pinouts](../driver/hardware_en.md)
 
-The driver controller uses the factory mirror selector and gear position to recall two sets of mirror positions. Both mirrors can tilt automatically in reverse. You can also choose a lower view when driving forward in a tight space.
+The driver controller uses the factory selector and gear position to choose the target for each mirror. It stores both driving and reversing positions for each profile and checks actual travel while sending CAN direction commands to the factory door modules.
+
+The driver mirror’s position sensors connect directly to this board. A separate [passenger sensor transmitter](../passenger/README_EN.md) reads the horizontal and vertical sensors in the opposite door and sends the readings over ESP-NOW. This lets one controller manage both mirrors without running sensor wires across the car.
+
+[Build and setup](#before-you-build) · [Save mirror positions](#saving-and-changing-mirror-positions-by-profile)
 
 <details>
 <summary>Table of contents</summary>
 
-- [Before you build](#before-you-build)
-- [Why I built it](#why-i-built-it)
-- [Features](#features)
 - [System architecture](#1-system-architecture)
+- [Features](#features)
+- [Why I built it](#why-i-built-it)
 - [Two profiles on the factory selector](#2-two-profiles-on-the-factory-selector)
+- [Before you build](#before-you-build)
 - [Position feedback and motor control](#3-position-feedback-and-motor-control)
 - [Scheduled low-power ESP-NOW communication](#4-scheduled-low-power-esp-now-communication)
 - [Passenger power and LIN activity](#5-passenger-power-and-lin-activity)
@@ -25,86 +29,34 @@ The driver controller uses the factory mirror selector and gear position to reca
 
 </details>
 
-## Before you build
+## 1. System architecture
 
-> [!IMPORTANT]
-> **Why the passenger board may switch off after five seconds**
->
-> The driver board uses switched power. On this car, only an always-on supply was available for the passenger module. Leaving the module powered while parked would drain the battery.
->
-> In tests, LIN pulses on the passenger door speaker’s ambient-light circuit stopped **within two minutes of turning off and locking the car**. The passenger module monitors that signal at **D51 pin 2**.
->
-> - LIN traffic keeps the module powered.
-> - After **five seconds without activity**, the firmware requests that the buck converter switch off.
-> - When traffic resumes, the transceiver wakes the power circuit and the board boots.
->
-> On a 12 V bench supply without LIN, the timer starts as soon as monitoring begins. Power-off shortly after boot can therefore be normal. USB power can mask shutdown. See the [test procedure](#lin-test).
+[![CAN motor control and sensor feedback from both doors](docs/mirror-system_en.svg)](docs/mirror-system_en.svg)
 
-| What you need | Where to find it |
+Each sensor connects to the ESP32 in its own door. The driver controller compares both measured positions with their targets. Each factory door module processes the direction commands for its own mirror and drives its motors.
+
+| Module | Responsibility |
 | --- | --- |
-| Driver controller | [Firmware](src/main.cpp) and [settings](src/mirror_config.h) |
-| Passenger sensor board | [Firmware and installation](../passenger/README_EN.md) |
-| Parts, harness wiring and actuator pinouts | [English](hardware_en.md) · [한국어](hardware_ko.md) |
-| Driver schematic | [English](driver_schematic_en.svg) · [한국어](driver_schematic_ko.svg) |
-| Passenger schematic | [English](passenger_schematic_en.svg) · [한국어](passenger_schematic_ko.svg) |
+| Driver ESP32-S3 | CAN, local ADC, both mirrors’ control loops, profiles, learning, radio scheduling and web settings |
+| Passenger sensor transmitter | Passenger ADC, ESP-NOW feedback and power management |
+| Factory mirror control modules | Each drives the motors on its own side in response to CAN commands. |
 
-The [passenger sensor sniffer](passenger_sensor_sniffer/README_EN.md) runs on an optional third board. Flash the **passenger module firmware** to the board installed in the passenger door.
+The status indicator is the **WS2812 RGB LED built into the ESP32-S3 Zero**. It lets you check startup, the wireless link and AP mode during assembly and testing without wiring an external LED.
 
-### Verified build environment
+## Features
 
-The default [driver](platformio.ini) and [passenger](../passenger/platformio.ini) configurations pin the platform, Arduino core and NeoPixel versions listed below. PlatformIO package `3.20017.241212` provides Arduino core 2.0.17.
-
-| Component | Verified configuration |
+| Feature | How it works |
 | --- | --- |
-| Physical board | ESP32-S3 ZERO · 4 MB flash |
-| PlatformIO environment | `esp32-s3-devkitc-1` with PSRAM support enabled |
-| PlatformIO Espressif 32 | 7.0.1 |
-| Arduino core for ESP32 | 2.0.17 |
-| Adafruit NeoPixel | 1.15.5 |
-
-Run both commands from the repository root to build without connecting a board. The first build requires internet access to download the packages.
-
-```sh
-pio run -d driver
-pio run -d passenger
-```
-
-### Configure both boards and upload over USB
-
-1. Install PlatformIO IDE in VS Code. Open the `driver` and `passenger` folders separately, each at its own `platformio.ini`.
-2. The build uses ESP32-S3 ZERO boards. Both projects use the Arduino framework and PlatformIO’s `esp32-s3-devkitc-1` environment. The [driver configuration](platformio.ini) assumes 4 MB flash and enables PSRAM support. Check your board’s memory and pinout.
-3. Match the settings below. The passenger board applies its configured station MAC at boot. Copy those six bytes in the same order to the driver’s peer setting. Use a different passenger address for each pair if several systems operate nearby.
-4. Connect one board at a time for automatic port detection. With multiple devices connected, uncomment `upload_port` and specify each board’s actual port.
-
-| Setting | Driver `src/mirror_config.h` | Passenger `src/passenger_mirror_sensors.h` |
-| --- | --- | --- |
-| Passenger station MAC | `RIGHT_SENSOR_NODE_MAC` | `PASSENGER_SENSOR_STA_MAC` |
-| Radio channel | `ESPNOW_CHANNEL` | `ESPNOW_CHANNEL` (both default to 1) |
-| Each board’s Wi-Fi network | `AP_OTA_SSID` and `AP_OTA_PASSWORD` | `AP_OTA_SSID` and `AP_OTA_PASSWORD` |
-
-> [!IMPORTANT]
-> Replace the example access point passwords before installation and keep your own passwords out of commits.
-
-Run these commands in each project’s PlatformIO terminal.
-
-```powershell
-pio run
-pio run --target upload
-pio device monitor --baud 115200
-```
-
-For serial diagnostics, add `-DUSE_DEBUG_LOG=1` to the relevant project’s `build_flags` and upload again. For subsequent OTA updates, select `.pio/build/esp32-s3-devkitc-1/firmware.bin` from the correct project. **Both files have the same name.** Check the parent folder before uploading.
-
-### First checks in the car
-
-Keep the car stationary and leave the door trim off until testing is complete. **The assignments within the two added D01 pairs were not recorded.** With power disconnected, identify 3.3 V and ground on pins 8 and 7, and horizontal and vertical on pins 6 and 5. Do not infer the order within either pair.
-
-1. **Manual control.** Use the factory pad to move one axis at a time. Check movement and sensor response. Horizontal/vertical use GPIO5/6 on the driver side and GPIO6/5 on the passenger side. Check `H` and `V` in the passenger debug log.
-2. **Radio link.** With LIN active and both boards in normal operation, check for blue LEDs ([status guide in Korean](docs/status_led.md)) on both boards. Blue confirms communication. Check movement separately.
-3. **Driver settings.** [Center both mirrors](#calibration-start). In Park, move the selector driver → passenger → driver → passenger → driver within eight seconds. Hold it on the driver side until the window ends. When the LED turns green, join `5N-DriverMirror-OTA` or your configured SSID. Stay connected even without internet access and open **http://192.168.4.1** in a browser.
-4. **Calibration.** Leave room for both mirrors to move. Check **Run auto setup at next boot** (다음 부팅에 자동설정 실행), select **Apply schedule** (예약 적용), then **Restart now** (지금 재부팅). Stay in Park and leave the controls alone during the test. Reconnect to the driver AP to review the results.
-5. **Save and recall.** Return to normal operation and select P1. After movement stops, adjust the driving view and wait at least five seconds after the last input. With the car secured against movement, select Reverse and set the reverse view the same way. Shift out of Reverse and verify the driving view returns. Repeat for P2.
-6. **Shutdown and wake-up.** Disconnect USB. Check [LIN-controlled power](#lin-test) and verify that the radio link returns after wake-up.
+| Automatic reverse tilt | Select Reverse to recall the reverse view and shift out to return to the driving view. |
+| Two profiles | Each stores a normal and a reverse view for both mirrors. |
+| Four axes | Each mirror has separate horizontal and vertical feedback. |
+| Alternating CAN commands | Hardware timing gives each side a turn without sending both commands together. |
+| Predictive stopping | The controller stops sending early, waits for settling, then corrects residual error. |
+| Calibration and learning | Measured travel sets the initial parameters. Repeated errors adjust the stop point by direction. |
+| Scheduled ESP-NOW | Both boards agree on communication times to limit radio use and heat. |
+| Passenger power | Ambient-light LIN activity controls shutdown and wake-up. |
+| Web interface | Tune movement, inspect events, review calibration and update firmware over Wi-Fi. |
+| OEM-compatible harnesses | Plug-in Y-harnesses minimize changes to the vehicle wiring. |
 
 ## Why I built it
 
@@ -118,39 +70,13 @@ I fitted OEM position-sensing actuators **87612F2000** on the driver side and **
 
 On each return, the controller compares the measured mirror position with the stored target. Small stopping errors do not accumulate over repeated returns to the same target. The design keeps the factory switches and motor electronics, allows the two mirrors to move independently and limits extra wiring, standby power and heat inside the doors.
 
-## Features
-
-| Feature | How it works |
-| --- | --- |
-| Two profiles | Each stores a normal and a reverse view for both mirrors. |
-| Four axes | Each mirror has separate horizontal and vertical feedback. |
-| Alternating CAN commands | Hardware timing gives each side a turn without sending both commands together. |
-| Predictive stopping | The controller stops sending early, waits for settling, then corrects residual error. |
-| Calibration and learning | Measured travel sets the initial parameters. Repeated errors adjust the stop point by direction. |
-| Scheduled ESP-NOW | Both boards agree on communication times to limit radio use and heat. |
-| Passenger power | Ambient-light LIN activity controls shutdown and wake-up. |
-| Web interface | Tune movement, inspect events, review calibration and update firmware over Wi-Fi. |
-| OEM-compatible harnesses | Plug-in Y-harnesses minimize changes to the vehicle wiring. |
-
-## 1. System architecture
-
-[![CAN motor control and sensor feedback from both doors](docs/mirror-system_en.svg)](docs/mirror-system_en.svg)
-
-The OEM module still drives both motors. Each position sensor connects to the ESP32 in its own door. The driver controller closes the feedback loop by comparing the measured positions with the targets and issuing CAN direction commands.
-
-| Module | Responsibility |
-| --- | --- |
-| Driver ESP32-S3 | CAN, local ADC, both mirrors’ control loops, profiles, learning, radio scheduling and web settings |
-| Passenger ESP32-S3 | Passenger ADC, ESP-NOW feedback and power management |
-| OEM mirror module | Operates the motors in response to CAN commands. It receives no position feedback. |
-
 ## 2. Two profiles on the factory selector
 
 | Selector position | Function |
 | --- | --- |
-| Driver side | Select P1 |
+| Driver side | Select Profile 1 (P1) |
 | Center | Disable automatic control |
-| Passenger side | Select P2 |
+| Passenger side | Select Profile 2 (P2) |
 
 Each profile stores horizontal and vertical positions for both mirrors as a set, with separate `Normal` and `Reverse` targets. For example, keep P1 for everyday driving and parking. Set P2 Normal slightly lower for a view of the rear wheels in narrow passages.
 
@@ -204,6 +130,77 @@ Editing a reversing view can only begin in R. If you shift to P, N or D before t
 
 Profiles persist in nonvolatile storage (NVS) across power cycles.
 
+## Before you build
+
+Flash each board with its own project. If the passenger board shuts down on a 12 V bench supply, check [how it behaves without LIN](#lin-test).
+
+| What you need | Where to find it |
+| --- | --- |
+| Driver controller | [Firmware](src/main.cpp) and [settings](src/mirror_config.h) |
+| Passenger sensor transmitter | [Firmware and installation](../passenger/README_EN.md) |
+| Parts, harness wiring and actuator pinouts | [English](hardware_en.md) · [한국어](hardware_ko.md) |
+| Driver controller wiring diagram | [English PNG](https://github.com/seopol/ioniq5n-mirror/raw/refs/heads/main/driver/driver_wiring_en.png) · [SVG](driver_wiring_en.svg) · [한국어](driver_wiring_ko.svg) |
+| Driver schematic | [English](driver_schematic_en.svg) · [한국어](driver_schematic_ko.svg) |
+| Passenger sensor transmitter wiring diagram | [English PNG](https://github.com/seopol/ioniq5n-mirror/raw/refs/heads/main/driver/passenger_wiring_en.png) · [SVG](passenger_wiring_en.svg) · [한국어](passenger_wiring_ko.svg) |
+| Passenger schematic | [English](passenger_schematic_en.svg) · [한국어](passenger_schematic_ko.svg) |
+
+The optional [passenger sensor sniffer](passenger_sensor_sniffer/README_EN.md) runs on a spare board for checking sensor wiring and direction. Flash the **passenger module firmware** to the board installed in the passenger door.
+
+### Verified build environment
+
+The default [driver](platformio.ini) and [passenger](../passenger/platformio.ini) configurations pin the platform, Arduino core and NeoPixel versions listed below. PlatformIO package `3.20017.241212` provides Arduino core 2.0.17.
+
+| Component | Verified configuration |
+| --- | --- |
+| Physical board | ESP32-S3 ZERO · 4 MB flash |
+| PlatformIO environment | `esp32-s3-devkitc-1` with PSRAM support enabled |
+| PlatformIO Espressif 32 | 7.0.1 |
+| Arduino core for ESP32 | 2.0.17 |
+| Adafruit NeoPixel | 1.15.5 |
+
+Run both commands from the repository root to build without connecting a board. The first build requires internet access to download the packages.
+
+```sh
+pio run -d driver
+pio run -d passenger
+```
+
+### Configure both boards and upload over USB
+
+1. Install PlatformIO IDE in VS Code. Open the `driver` and `passenger` folders separately, each at its own `platformio.ini`.
+2. The build uses ESP32-S3 ZERO boards. Both projects use the Arduino framework and PlatformIO’s `esp32-s3-devkitc-1` environment. The [driver configuration](platformio.ini) assumes 4 MB flash and enables PSRAM support. Check your board’s memory and pinout.
+3. Match the settings below. The passenger board applies its configured station MAC at boot. Copy those six bytes in the same order to the driver’s peer setting. Use a different passenger address for each pair if several systems operate nearby.
+4. Connect one board at a time for automatic port detection. With multiple devices connected, uncomment `upload_port` and specify each board’s actual port.
+
+- **Passenger board** — Check `PASSENGER_SENSOR_STA_MAC` in [passenger_mirror_sensors.h](../passenger/src/passenger_mirror_sensors.h).
+- **Driver board** — Copy the same six bytes into `RIGHT_SENSOR_NODE_MAC` in [mirror_config.h](src/mirror_config.h).
+- **Radio channel** — Set `ESPNOW_CHANNEL` identically on both boards. Both default to `1`.
+- **Wi-Fi access** — Set each board’s network name and password with `AP_OTA_SSID` and `AP_OTA_PASSWORD`.
+
+> [!IMPORTANT]
+> Replace the example access point passwords before installation and keep your own passwords out of commits.
+
+Run these commands in each project’s PlatformIO terminal.
+
+```powershell
+pio run
+pio run --target upload
+pio device monitor --baud 115200
+```
+
+For serial diagnostics, add `-DUSE_DEBUG_LOG=1` to the relevant project’s `build_flags` and upload again. For subsequent OTA updates, select `.pio/build/esp32-s3-devkitc-1/firmware.bin` from the correct project. **Both files have the same name.** Check the parent folder before uploading.
+
+### First checks in the car
+
+Keep the vehicle stationary and the trim off. With power disconnected, check both sides of D01 against the [hardware guide](hardware_en.md). Pins 8 and 7 carry sensor power and ground. Pins 6 and 5 carry horizontal and vertical signals. You can choose the order within each pair as long as the functions match across the connector.
+
+1. **Manual control.** Use the factory pad to move one axis at a time. Check movement and sensor response. Horizontal/vertical use GPIO5/6 on the driver side and GPIO6/5 on the passenger side. Check `H` and `V` in the passenger debug log.
+2. **Radio link.** With LIN active and both boards in normal operation, check for blue LEDs ([status guide in Korean](docs/status_led.md)) on both boards. Blue confirms communication. Check movement separately.
+3. **Driver settings.** [Center both mirrors](#calibration-start). In Park, move the selector driver → passenger → driver → passenger → driver within eight seconds. Hold it on the driver side until the window ends. When the LED turns green, join `5N-DriverMirror-OTA` or your configured SSID. Stay connected even without internet access and open **http://192.168.4.1** in a browser.
+4. **Calibration.** Leave room for both mirrors to move. Check **Run auto setup at next boot** (다음 부팅에 자동설정 실행), select **Apply schedule** (예약 적용), then **Restart now** (지금 재부팅). Stay in Park and leave the controls alone during the test. Reconnect to the driver AP to review the results.
+5. **Save and recall.** Return to normal operation and select P1. After movement stops, adjust the driving view and wait at least five seconds after the last input. With the car secured against movement, select Reverse and set the reverse view the same way. Shift out of Reverse and verify the driving view returns. Repeat for P2.
+6. **Shutdown and wake-up.** Disconnect USB. Check [LIN-controlled power](#lin-test) and verify that the radio link returns after wake-up.
+
 ## 3. Position feedback and motor control
 
 ### Why stop sending commands before the target?
@@ -242,13 +239,15 @@ The mirrors share CAN slots but advance independently. One side can begin horizo
 
 ### Alternating CAN transmission with a hardware timer
 
-Vehicle tests showed that the OEM module could miss commands when both sides received them in quick succession. A hardware timer schedules alternating slots independently of the position control task.
+The controller sends CAN commands corresponding to presses on the factory direction pad. Each door module handles commands for its own mirror. A hardware timer schedules CAN transmission separately from the task that checks position.
+
+By default, the control task updates every 20 ms. The timer alternates sides every **65 ms**, giving each mirror a transmission opportunity every **130 ms**. When one mirror reaches its target, its slots stay empty. The other mirror continues at the same interval.
 
 [![Alternating CAN slots every 65 ms](../docs/can-slots_en.svg)](../docs/can-slots_en.svg)
 
-Control state updates every 20 ms. The timer grants a slot every 65 ms, so each mirror gets a nominal opportunity every 130 ms. Unneeded slots are skipped. This gives each side equal access and makes movement measurements more consistent without tying CAN timing to task scheduling.
+Consistent spacing gives both sides equal access while each axis progresses independently. It also helps keep travel measurements, lead stop estimates and automatic calibration consistent. I chose the interval after comparing speed and smoothness in the car. Recalibrate after changing it.
 
-The transmit queue holds one frame by default to limit stale commands. Arbitration, bus load and scheduling can still delay or prevent transmission. A slot is an opportunity, not a delivery guarantee. The spacing was selected in the car to balance speed, continuity and reception. Recalibrate after changing it.
+The transmit queue holds one frame by default. If several timer notifications accumulate, the task handles only the most recent slot. If an earlier frame is still pending, it skips the current slot. These checks prevent a burst of stale commands. Bus arbitration and traffic can still affect the actual transmission time.
 
 ### Adaptive lead stop learning
 
@@ -290,9 +289,22 @@ The boards boot independently. Four timestamps let the driver estimate round-tri
 
 In Idle, the driver budgets 30 ms per exchange and allows 3 ms after the last response. The shared protocol requests a default 3 ms early wake-up on the passenger side. Once communication is confirmed and no requests or transmissions are pending, the board releases the forced Wi-Fi wake lock.
 
+### Radio power saving with ESP-NOW initialized
+
+Both boards keep ESP-NOW initialized during normal scheduled operation. The radio can sleep by default. The protocol wakes it for an agreed exchange or a control event.
+
+- `esp_now_set_wake_window(0)`  
+  Sets the periodic receive window to zero.
+- `esp_wifi_force_wakeup_acquire()`  
+  Keeps the Wi-Fi radio awake while communication is needed.
+- `esp_wifi_force_wakeup_release()`  
+  Allows sleep again once messages, replies and pending work are complete.
+
+In Idle the radio wakes for scheduled exchanges. In Active it stays awake for position control. The boards retain peer registration and session state, avoiding repeated initialization. Prolonged loss of contact can still trigger reinitialization during recovery.
+
 ### Heat inside sealed enclosures
 
-Each board sits behind the door trim with little airflow. Scheduled wake-up lets the radio sleep between exchanges. The 30 ms budget is 6% of the 500 ms Idle cycle. Actual radio activity includes early wake-up, response margins and retries. The builder observed substantially less heat than with continuous reception, but did not measure a percentage reduction in power or temperature or establish a rated operating temperature.
+I compared the ESP32’s internal temperature readings in the same sealed enclosure. The chip ran noticeably cooler with scheduled wake-ups than with continuous reception. The 30 ms exchange budget is 6% of the 500 ms Idle interval. That figure describes the schedule. Actual radio time also depends on early wake-up, reply margins and retries.
 
 A reverse or profile request wakes the driver radio immediately. The passenger may switch to Active at the next scheduled exchange. **The 20 ms Active interval measures time between readings**, so the first movement after selecting Reverse may take longer.
 
@@ -301,6 +313,8 @@ A link failure starts Recovery. Prolonged loss can trigger radio reinitializatio
 Source files include the [packet definitions](src/communication/mirror_sync_protocol.h), [driver radio](src/communication/master_radio.cpp), [timing configuration](src/communication/master_radio_config.h) and [radio policy](src/communication/master_radio_policy.h).
 
 ## 5. Passenger power and LIN activity
+
+The driver board switches on and off with vehicle power. The passenger door provided only constant battery power. On my car, I switched off vehicle power, locked the doors and moved the smart key well away. I also took the phone used as a digital key far enough away for Bluetooth to disconnect. Under those conditions, LIN pulses from the passenger door speaker’s ambient light stopped within about three minutes.
 
 An [OEM-compatible Y-harness](hardware_en.md) taps the passenger door speaker’s ambient-light connector D51. Pin 1 supplies constant battery power, pin 2 carries LIN and pin 3 is ground. The factory connection stays intact.
 
@@ -325,7 +339,8 @@ The timer runs from the **last observed LIN activity**, or from the start of mon
 
 ## 6. Automatic calibration and diagnostics
 
-Calibration measures how the installed actuators respond to commands. Motor travel and stopping delay can vary with the mechanism and sensor behavior.
+Automatic calibration measures mirror travel and settling time to set control parameters for this car. The web interface calls this **Auto setup (자동설정)**.
+
 
 <a id="calibration-start"></a>
 
@@ -344,7 +359,7 @@ The housing is only a visual guide. The goal is **room to move in all four direc
 
 ### Adjusting the CAN transmission interval
 
-The default slot is **65 ms**. Slots alternate between the two mirrors, so each mirror gets a transmission opportunity every **130 ms (65 ms × 2)**. This setting produced the fastest mirror movement in repeated tests on the developer’s vehicle.
+The default slot is **65 ms**. Slots alternate between the two mirrors, so each mirror gets a transmission opportunity every **130 ms (65 ms × 2)**. That interval stays the same with only one mirror moving. This setting produced the fastest mirror movement in repeated tests on the developer’s vehicle.
 
 The best interval may vary slightly with the vehicle and operating conditions. If movement is uneven or slow, start at 65 ms and increase the slot duration in small steps to find the fastest setting that still gives consistent movement. **We recommend avoiding slot durations of 50 ms or less.**
 
@@ -377,7 +392,7 @@ Brief pauses are normal while the controller takes measurements and waits for th
 
 After the reboot, select Park and reopen the [driver settings AP](#7-web-settings-and-ota-updates). On the [web page](http://192.168.4.1), check **예약 / 마지막 결과** (Schedule / Last result) for the outcome and any reported cause of failure. You can also adjust the automatically saved values manually in the web interface. Save your changes and reboot to apply them.
 
-See [auto_tune.cpp](src/calibration/auto_tune.cpp), [mirror_tuning.cpp](src/storage/mirror_tuning.cpp) and the [detailed calibration notes in Korean](docs/auto_tune.md).
+See [auto_tune.cpp](src/calibration/auto_tune.cpp), [mirror_tuning.cpp](src/storage/mirror_tuning.cpp) and the [detailed calibration guide](docs/auto_tune_en.md).
 
 ## 7. Web settings and OTA updates
 
@@ -389,11 +404,14 @@ Hold the selector at the desired end until the window closes. The final position
 
 You can view settings without a firmware file. For an OTA update, save the correct project’s `.pio/build/esp32-s3-devkitc-1/firmware.bin` on your phone or laptop before switching Wi-Fi networks.
 
-| Target | Default Wi-Fi name (SSID) | Purpose |
-| --- | --- | --- |
-| Driver · Park | `5N-DriverMirror-OTA` | Settings, diagnostics and firmware updates |
-| Passenger · Park | `5N-PassengerMirror-OTA` | Passenger firmware updates |
-| Driver recovery · Neutral | `5N-DriverMirror-Recovery` | Driver firmware recovery only |
+**Default Wi-Fi networks**
+
+- **Driver · Park** — Settings, diagnostics and updates  
+  `5N-DriverMirror-OTA`
+- **Passenger · Park** — Passenger firmware updates  
+  `5N-PassengerMirror-OTA`
+- **Driver recovery · Neutral** — Firmware recovery only  
+  `5N-DriverMirror-Recovery`
 
 1. When the target LED turns green, open Wi-Fi settings and select the corresponding network. If you changed the SSID, use your configured name.
 2. Enter that board’s `AP_OTA_PASSWORD`. **Stay connected even if your device reports no internet access.**
@@ -401,6 +419,8 @@ You can view settings without a firmware file. For an OTA update, save the corre
 4. Review the settings or choose the update file. **Both builds have the same filename.** Match the connected SSID to the build folder (`driver` or `passenger`) before uploading. Keep the board powered until it restarts.
 
 ### Driver settings
+
+See [Web tuning](docs/web_tuning_en.md) for parameter ranges, learning thresholds and reset options.
 
 The driver page lets you:
 
@@ -447,7 +467,7 @@ Reselecting a profile requires a saved target, a running CAN controller and vali
 | CAN fault or planned reboot | Block transmission in abnormal bus states and attempt bus-off recovery. Hold CAN TX HIGH during a planned restart. | Reduce unintended transmissions. |
 | Significant control fault | Record the event in nonvolatile storage (NVS). | Preserve diagnostic information across restarts. |
 
-These defaults apply to normal automatic movement. [Automatic calibration](docs/auto_tune.md) uses separate stop conditions. These software safeguards do not establish automotive functional safety certification or cover every electrical or mechanical failure.
+These defaults apply to normal automatic movement. [Automatic calibration](docs/auto_tune_en.md) uses separate stop conditions. These software safeguards do not establish automotive functional safety certification or cover every electrical or mechanical failure.
 
 [Thresholds](src/mirror_config.h) · [Control and recovery logic](src/control/mirror_control.cpp)
 
@@ -492,7 +512,7 @@ Other vehicles and model years have not been verified. Confirm connector orienta
 | Calibration will not start | Apply the schedule and reboot. Check Park, both sensor links and `TEMP_BOOT_DRIVER_AP = false`. |
 | Calibration fails in one direction | Check for a nearby end stop. [Recenter both mirrors](#calibration-start) and retry. |
 | Only automatic passenger movement goes the wrong way | [Check the passenger axes and voltage directions](#passenger-feedback). |
-| Movement stops early or return error is large | Read the event log and calibration results. Check both axes manually before changing [tuning settings (Korean)](docs/web_tuning.md). |
+| Movement stops early or return error is large | Read the event log and calibration results. Check both axes manually before changing [tuning settings](docs/web_tuning_en.md). |
 
 <a id="passenger-feedback"></a>
 
@@ -521,19 +541,22 @@ The [passenger sensor sniffer](passenger_sensor_sniffer/README_EN.md) was used o
 
 #### 3. Correct the mapping or direction
 
-The original passenger installation used reversed sensor supply polarity and compensated for it in software. A build wired to the published pinout may need different direction settings.
+On this car the passenger sensor supply polarity and axis connections differed from the planned layout. I checked the readings and corrected the input mapping and voltage directions in firmware.
 
-| Observation | Action |
-| --- | --- |
-| Left/right changes V and up/down changes H | Check signal wiring or update `RIGHT_HORIZONTAL_SENSOR_PIN` and `RIGHT_VERTICAL_SENSOR_PIN` in the [passenger configuration](../passenger/src/passenger_mirror_sensors.h). |
-| Correct axis, but V rises moving up | Set `RIGHT_UP_COMMAND_INCREASES_VOLTAGE` to `true` in the [driver configuration](src/mirror_config.h). |
-| Correct axis, but H rises moving right | Set `RIGHT_RIGHT_COMMAND_INCREASES_VOLTAGE` to `true` in the same driver file. |
+**Horizontal movement changes V and vertical movement changes H**
+
+Check the signal wiring. You can correct the mapping in the [passenger configuration](../passenger/src/passenger_mirror_sensors.h) using `RIGHT_HORIZONTAL_SENSOR_PIN` and `RIGHT_VERTICAL_SENSOR_PIN`.
+
+**The axes match but a voltage changes in the opposite direction**
+
+In the [driver configuration](src/mirror_config.h), change only the affected direction.
+
+- If V rises when moving up, set `RIGHT_UP_COMMAND_INCREASES_VOLTAGE` to `true`.
+- If H rises when moving right, set `RIGHT_RIGHT_COMMAND_INCREASES_VOLTAGE` to `true`.
 
 Both flags default to `false`. Leave each one false if voltage falls in the corresponding positive direction. Reflash the board whose settings changed, recheck all four directions, review saved positions and learned adjustments, recalibrate and verify recall.
 
 ## 12. PC regression tests
-
-> **Validation status.** The driver firmware built successfully in PlatformIO. The PC suite stopped in `profiles_test.cpp` at an assertion expecting a −30 mV adjustment after nine observations. Current defaults adjust by 6 mV per three consecutive qualifying observations. Later checks in that run remain unverified.
 
 On Windows, install Python 3 and Zig 0.13.0. Run from the driver folder, substituting your compiler path. You can omit the compiler option if Zig is on your PATH.
 

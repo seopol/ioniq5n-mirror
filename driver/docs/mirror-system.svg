@@ -26,7 +26,7 @@
 <text x="175" y="211">ESP32-S3</text>
 <text x="175" y="240" class="note">목표 위치 · 제어 · 보정</text>
 <rect x="685" y="146" width="280" height="114" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="2"/>
-<text x="825" y="181" class="head mint">보조석 센서 모듈</text>
+<text x="825" y="181" class="head mint">보조석 센서 송신 모듈</text>
 <text x="825" y="211">ESP32-S3</text>
 <text x="825" y="240" class="note">센서 측정 · 전원 관리</text>
 <text x="500" y="125" class="head gold">ESP-NOW</text>

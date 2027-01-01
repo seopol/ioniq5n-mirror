@@ -17,7 +17,7 @@
 <rect x="30" y="24" width="290" height="62" rx="12" fill="#163351" stroke="#68aff9" stroke-width="1.8"/>
 <text x="175" y="63" class="head blue">Driver controller</text>
 <rect x="680" y="24" width="290" height="62" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="1.8"/>
-<text x="825" y="63" class="head mint">Passenger module</text>
+<text x="825" y="63" class="head mint" style="font-size:16px">Passenger sensor transmitter</text>
 <path d="M175 87V594" stroke="#68aff9" stroke-width="2"/>
 <path d="M825 87V594" stroke="#52ceba" stroke-width="2"/>
 <text x="500" y="131" class="gold">Sync  ·  Propose mode and next exchange time</text>

@@ -1,15 +1,15 @@
-# IONIQ 5 N Side Mirror Position Control — Passenger Sensor Module
+# IONIQ 5 N Side Mirror Position Control — Passenger Sensor Transmitter
 
 [한국어](README.md) · **English** · [Project home](../README_EN.md) · [Driver controller](../driver/README_EN.md) · [Pinouts](../driver/hardware_en.md)
 
 This board measures the passenger mirror’s horizontal and vertical positions and sends them to the driver controller over ESP-NOW. During movement, each report includes the time measurement began, so the controller can account for the age of the reading.
 
-Automatic tilt in reverse and position recall require the driver controller and position-sensing actuators on both sides.
+**Flash this project to the passenger board.** Each mirror needs a position-sensing actuator. Measuring the passenger mirror locally keeps all four sensor wires inside that door. The [driver controller](../driver/README_EN.md) uses the readings to decide which CAN direction command to send.
 
 > [!IMPORTANT]
 > Replace the example `AP_OTA_PASSWORD` in [passenger_mirror_sensors.h](src/passenger_mirror_sensors.h) before installation. Keep your password out of commits.
 
-[Passenger schematic](passenger_schematic_en.svg) · [Parts and pinouts](../driver/hardware_en.md) · [Build and upload](#build)
+[Passenger wiring diagram (PNG)](https://github.com/seopol/ioniq5n-mirror/raw/refs/heads/main/driver/passenger_wiring_en.png) · [Original SVG](../driver/passenger_wiring_en.svg) · [Passenger schematic](passenger_schematic_en.svg) · [Parts and pinouts](../driver/hardware_en.md) · [Build and upload](#build)
 
 <details>
 <summary>Table of contents</summary>
@@ -78,11 +78,13 @@ The driver selects the operating mode. The passenger module follows the schedule
 
 Each board has its own clock. The passenger module uses the offset and round-trip delay estimates in `Commit` to convert the driver’s schedule into local timer values. It wakes the radio a little early, adjusting the margin for timing uncertainty.
 
+`SampleAck` carries the sensor values, sample sequence number and receive/transmit timestamps used for clock synchronization. In Active mode, `Sensor` packets include the ADC measurement start time (`sampleAtUs`). The boards do not repeat the four-step exchange for every Active sample.
+
 ### Heat inside the door
 
 Knowing when to listen lets the passenger board release the forced Wi-Fi wake lock after handling transmissions and replies. LIN monitoring continues independently.
 
-The nominal 30 ms exchange budget occupies 6% of a 500 ms Idle period. Early wake-up, delayed replies, processing and retries affect actual radio time. The builder observed noticeably less heat in the sealed enclosure than with continuous reception. No temperature or power reduction percentage was measured.
+I compared readings from the ESP32’s internal temperature sensor in the same sealed enclosure. With scheduled communication the chip ran considerably cooler than with continuous reception. The 30 ms exchange budget occupies 6% of a 500 ms Idle period. Early wake-up, processing and retries affect the actual radio time.
 
 ### Switching to Active and recovering the link
 
@@ -94,9 +96,9 @@ Without synchronization, the board uses its own timer to listen for a driver req
 
 Only an always-on supply was available for this module in the passenger door. To limit battery drain while parked, the circuit disconnects the buck converter as well as the ESP32.
 
-On the test vehicle, the door speaker’s ambient-light LIN pulses stopped **within two minutes of switching off and locking the car**. A Y-harness at D51 taps pin 1 for battery power, pin 2 for LIN and pin 3 for ground.
+On my car, I switched off vehicle power, locked the doors and moved the smart key well away. I also took the phone used as a digital key far enough away for Bluetooth to disconnect. Under those conditions, LIN pulses from the passenger door speaker’s ambient light stopped within about three minutes. The D51 Y-harness taps pin 1 for battery power, pin 2 for LIN and pin 3 for ground.
 
-The two minutes describe vehicle behavior. The firmware starts its **five-second** inactivity timer from the last observed LIN activity, independently of when the doors were locked.
+**The three minutes describe the car’s behavior under those conditions.** The firmware measures **five seconds from the last LIN activity**, independently of the door locks. A wireless link can drop while the car is in use, so ESP-NOW link status does not determine shutdown.
 
 [![LIN activity, power switching and wake-up](../docs/lin-power_en.svg)](../docs/lin-power_en.svg)
 
@@ -107,6 +109,8 @@ The two minutes describe vehicle behavior. The firmware starts its **five-second
 With 12 V but no LIN, a board that boots may turn off about five seconds later. Disconnect USB to test actual power removal. See the [bench and vehicle checks](../driver/README_EN.md#lin-test) and the [pin-level schematic](passenger_schematic_en.svg).
 
 ## 5. Status LED and diagnostics
+
+The status indicator is the **WS2812 RGB LED built into the ESP32-S3 Zero**. It lets you check startup, the wireless link and AP mode during assembly and testing without wiring an external LED.
 
 | LED | State | What to check |
 | :---: | --- | --- |
@@ -169,16 +173,15 @@ Both boards pin the Espressif 32, Arduino core and NeoPixel versions listed in t
 | GPIO5 | Vertical sensor (V) | Analog input |
 | GPIO10 | LIN RXD | Input |
 | GPIO9 | LIN SLP_N | Output |
-| GPIO21 | One NeoPixel status LED | Output |
+| GPIO21 | Onboard NeoPixel RGB LED | Output |
 
 ### Match the driver configuration
 
-| Setting | Passenger | Driver | Current value |
-| --- | --- | --- | --- |
-| Passenger station address | `PASSENGER_SENSOR_STA_MAC` | `RIGHT_SENSOR_NODE_MAC` | `02:00:00:00:02:01` |
-| ESP-NOW channel | `ESPNOW_CHANNEL` | `ESPNOW_CHANNEL` | 1 |
+- **Passenger board** — At startup, `PASSENGER_SENSOR_STA_MAC` sets the station address. This build uses `02:00:00:00:02:01`.
+- **Driver board** — Enter that same address in `RIGHT_SENSOR_NODE_MAC` in the [driver configuration](../driver/src/mirror_config.h).
+- **Radio channel** — Match `ESPNOW_CHANNEL` on both boards. The default is `1`.
 
-Keep the packet definitions and protocol version identical on both boards. The passenger board applies the configured station address at boot. If you change it, update [the driver configuration](../driver/src/mirror_config.h) as well.
+Keep packet definitions and the protocol version identical on both boards.
 
 ### First build and USB upload
 

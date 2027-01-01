@@ -52,11 +52,12 @@ IDLE    H=1.800V  V=1.650V  seq=123
 
 세 프로젝트 모두 **보조석 보드의 STA MAC 주소**와 **무선 채널**을 같은 값으로 설정합니다. 현재 실차 구성은 `02:00:00:00:02:01`, 채널 `1`입니다.
 
-| 보드와 설정 파일 | 보조석 STA MAC 설정 | 용도 | 채널 설정 |
-| --- | --- | --- | --- |
-| 보조석 · `src/passenger_mirror_sensors.h` | `PASSENGER_SENSOR_STA_MAC` | 부팅 시 자신의 STA 주소로 적용 | `ESPNOW_CHANNEL` |
-| 운전석 · `src/mirror_config.h` | `RIGHT_SENSOR_NODE_MAC` | 통신 상대인 보조석을 식별 | `ESPNOW_CHANNEL` |
-| 스니퍼 · [include/sniffer_config.h](include/sniffer_config.h) | `PASSENGER_MAC` | 보조석이 송신한 프레임만 선별 | `WIFI_CHANNEL` |
+- **보조석** — `src/passenger_mirror_sensors.h`  
+  부팅할 때 `PASSENGER_SENSOR_STA_MAC`을 자신의 STA 주소로 적용합니다. 채널은 `ESPNOW_CHANNEL`에서 설정합니다.
+- **운전석** — `src/mirror_config.h`  
+  `RIGHT_SENSOR_NODE_MAC`으로 보조석을 식별합니다. 채널은 `ESPNOW_CHANNEL`에서 설정합니다.
+- **스니퍼** — [include/sniffer_config.h](include/sniffer_config.h)  
+  `PASSENGER_MAC`에 지정한 보조석이 송신한 프레임만 선별합니다. 채널은 `WIFI_CHANNEL`에서 설정합니다.
 
 **운전석과 스니퍼 자체의 MAC 주소는 변경하지 마세요.** 이미 정상 작동하는 차량에 스니퍼를 추가할 때는 차량의 보조석 STA MAC과 채널을 스니퍼 설정에 옮긴 뒤 스니퍼만 빌드해 업로드하면 됩니다.
 

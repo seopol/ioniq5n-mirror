@@ -2,10 +2,12 @@
 
 [한국어](hardware_ko.md) · **English** · [Project home](../README_EN.md)
 
-This document combines the bill of materials, OEM-style Y harnesses and position-sensing mirror actuator wiring used in the driver controller and passenger sensor module. See the [driver](README_EN.md) and [passenger](../passenger/README_EN.md) guides for operation and firmware architecture.
+This document combines the bill of materials, OEM-style Y harnesses and position-sensing mirror actuator wiring used in the driver controller and passenger sensor transmitter. See the [driver](README_EN.md) and [passenger](../passenger/README_EN.md) guides for operation and firmware architecture.
 
+- [Driver module wiring diagram](https://github.com/seopol/ioniq5n-mirror/raw/refs/heads/main/driver/driver_wiring_en.png) · [Original SVG](driver_wiring_en.svg)
 - [Driver controller schematic](driver_schematic_en.svg)
-- [Passenger sensor module schematic](passenger_schematic_en.svg)
+- [Passenger sensor transmitter wiring diagram](https://github.com/seopol/ioniq5n-mirror/raw/refs/heads/main/driver/passenger_wiring_en.png) · [Original SVG](passenger_wiring_en.svg)
+- [Passenger sensor transmitter schematic](passenger_schematic_en.svg)
 - [Mirror removal and sensor wiring](../docs/installation_en.md)
 
 Both boards were hand-built prototypes tested in this vehicle. No custom PCB was developed.
@@ -79,9 +81,9 @@ Compatible mating connectors retain the original OEM connections while branching
 | 12 | B1-CAN Low | CAN transceiver CANL |
 | 16 | GND | Common GND |
 
-The driver module is powered from an ignition-switched supply. On this vehicle, the supply was branched from D01 **pin 9**.
+The driver board follows vehicle power. On this car I tapped **D01 pin 9**.
 
-Four additional position sensor wires (3.3 V, GND, horizontal signal and vertical signal) were routed to the driver controller using terminals inserted into unused cavities of the OEM connector. D01 **pins 8 and 7 carry sensor power**, and **pins 6 and 5 carry sensor signals**. The individual 3.3 V/GND and H/V assignment within each pair is not recorded and must be checked against the actual harness. This allows the door trim to be removed in the original manner, without disconnecting a separate sensor connector.
+Four additional position sensor wires (3.3 V, GND, horizontal signal and vertical signal) were routed to the driver controller using terminals inserted into unused cavities of the OEM connector. D01 **pins 8 and 7 carry sensor power**, and **pins 6 and 5 carry sensor signals**. Choose either order within each pair. Before applying power, verify that 3.3 V, GND, H and V each match on both sides of the connector. This allows the door trim to be removed in the original manner, without disconnecting a separate sensor connector.
 
 <img src="../docs/images/driver-switch-connector.webp" width="440" alt="D01 mirror switch connector with added sensor wires">
 
@@ -96,7 +98,7 @@ Four additional position sensor wires (3.3 V, GND, horizontal signal and vertica
 - OEM connector identification: `0-1743164-2` / `AMP_MQS(UNSEAL)_03F`
 - Y harness connector: the 3-pin male and female connectors listed in the BOM
 
-| OEM pin | Vehicle circuit | Sensor module connection |
+| OEM pin | Vehicle circuit | Transmitter connection |
 | :---: | --- | --- |
 | 1 | PDC fuse module 1 supply (constant battery supply) | Power circuit via 500 mA fuse |
 | 2 | Ambient lamp LIN | LIN transceiver LIN |
@@ -116,6 +118,10 @@ The passenger module uses a constant battery supply. LIN activity detection and 
 2. Orient it so the **stamped numbers are above the connector opening**. The four terminals nearest the markings form the top (sensor) row. The four directly below form the motor row.
 3. Read the table for your side from left to right. Looking at the plug from the wire side can reverse the order.
 
+<img src="../docs/images/actuator-pin-markings.webp" width="600" alt="Stamped numbers above the actuator connector opening">
+
+*① Eight-pin plug · ② Actuator · ③ Stamped pin numbers above the socket. Use the markings inside the yellow box to orient the actuator.*
+
 **1, 3, 5 and 7** are stamped sensor pin numbers. On both sides, the outer two terminals in the top row carry power (3.3 V and GND) and the inner two carry position signals.
 
 > [!TIP]
@@ -124,28 +130,40 @@ The passenger module uses a constant battery supply. LIN activity detection and 
 > [!IMPORTANT]
 > **OEM 1, 2 and 3** identify terminals on the door-to-mirror connector (D12 on the driver side). Complete the [GSW diagram and continuity checks](#required-check-before-connecting-the-motor-wires) before wiring.
 
+🟧 The orange markers identify the motor common terminals to bridge on each side.
+
 ### Driver-side actuator (8 pins)
 
 | Row | Far left | Inner left | Inner right | Far right |
 | --- | :---: | :---: | :---: | :---: |
 | **Top · Sensor** | **1**<br>GND | **3**<br>Vertical (V) | **5**<br>Horizontal (H) | **7**<br>VCC (3.3 V) |
-| **Bottom · Motor** | **M1**<br>Vertical motor<br>← OEM **1** | **M2**<br>Vertical COM<br>← OEM **2** | **M3**<br>Horizontal motor<br>← OEM **3** | **M4**<br>Horizontal COM<br>← OEM **2** |
+| **Bottom · Motor** | **M1**<br>Vertical motor<br>← OEM **1** | 🟧 **M2**<br>**Vertical COM**<br>← OEM **2** | **M3**<br>Horizontal motor<br>← OEM **3** | 🟧 **M4**<br>**Horizontal COM**<br>← OEM **2** |
 
-**COMM bridge · M2–M4** — Join both COM terminals and connect them to OEM wire 2.
+> [!IMPORTANT]
+> **COMM bridge · M2–M4**
+>
+> **Join both COM terminals, then connect the pair to OEM wire 2.**
 
 ### Passenger-side actuator (8 pins)
 
 | Row | Far left | Inner left | Inner right | Far right |
 | --- | :---: | :---: | :---: | :---: |
 | **Top · Sensor** | **7**<br>VCC (3.3 V) | **5**<br>Horizontal (H) | **3**<br>Vertical (V) | **1**<br>GND |
-| **Bottom · Motor** | **M1**<br>Vertical motor<br>← OEM **3** | **M2**<br>Vertical COM<br>← OEM **2** | **M3**<br>Horizontal COM<br>← OEM **2** | **M4**<br>Horizontal motor<br>← OEM **1** |
+| **Bottom · Motor** | **M1**<br>Vertical motor<br>← OEM **3** | 🟧 **M2**<br>**Vertical COM**<br>← OEM **2** | 🟧 **M3**<br>**Horizontal COM**<br>← OEM **2** | **M4**<br>Horizontal motor<br>← OEM **1** |
 
-**COMM bridge · M2–M3** — Join both COM terminals and connect them to OEM wire 2.
-
-> [!WARNING]
-> **Only the polarity of the two outer terminals on the original passenger-side build is unconfirmed.** The table uses pin 7 for 3.3 V and pin 1 for GND. Swapping these two connections reverses whether the sensor voltage rises or falls for a given mirror movement. The firmware on the original vehicle compensates for this reversal.
+> [!IMPORTANT]
+> **COMM bridge · M2–M3**
 >
-> Before applying power, verify pin 7 (3.3 V) and pin 1 (GND). Before enabling automatic control, follow the [Passenger Sensor Sniffer guide](passenger_sensor_sniffer/README_EN.md). Use the factory switch to move the passenger mirror one axis at a time. For each direction, check which reading changes (H for horizontal or V for vertical) and whether it rises or falls. If the axes are correct but the voltage changes in the opposite direction, adjust the [firmware direction settings](README_EN.md#passenger-feedback) and leave the supply wiring as shown.
+> **Join both COM terminals, then connect the pair to OEM wire 2.**
+
+> [!NOTE]
+> **Passenger sensor wiring and firmware correction**
+>
+> On my car the sensor supply polarity and horizontal and vertical connections differed from the original plan. I checked the readings and corrected the input mapping and voltage directions in firmware. The mirror now operates normally. I did not record the exact final pin assignment, so use the table above as your wiring reference.
+>
+> **Keep the sensor supply terminals separate from the signal outputs.** Verify pin 7 (3.3 V) and pin 1 (GND) before applying power. Once power and signal wires are correctly grouped, you can correct swapped axes or reversed voltage directions in firmware without reopening the mirror.
+>
+> If needed, use the [passenger sensor sniffer](passenger_sensor_sniffer/README_EN.md) while moving one axis at a time with the factory controls. Follow the [firmware correction guide](README_EN.md#passenger-feedback).
 
 ### Required check before connecting the motor wires
 
@@ -162,7 +180,7 @@ Identify all three motor wires **before cutting any wires or removing the origin
 
 The two tables document the vehicle and actuators used for this build.
 
-A mating connector for the original three-pin actuator could not be obtained. I spliced the three original motor wires to the motor leads from the new eight-pin connector and soldered the wire joints. The vehicle-side Y harnesses are OEM-style plug-in connections, but actuator replacement inside the mirror still requires additional sensor wires and soldering.
+I kept the original three-pin connector for future use. About 4 cm behind it, I soldered branches onto the three motor wires and ran roughly 8 cm of wire from each splice to the new eight-pin connector. I also added four position sensor wires to the new connector. The vehicle-side Y-harnesses plug into the OEM connectors. The work inside each mirror requires soldering and sensor wiring.
 
 <img src="../docs/images/original-3pin-motor-connector.webp" width="440" alt="Original three-pin motor connector after actuator removal">
 

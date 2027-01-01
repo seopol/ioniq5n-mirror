@@ -50,11 +50,9 @@ The sniffer preserves zero and unusually high readings. A valid flag alone canno
 
 All three configurations refer to **one passenger station MAC** and share a channel. This build uses `02:00:00:00:02:01` on channel `1`.
 
-| Board | Passenger address setting | Channel |
-| --- | --- | --- |
-| [Passenger](../../passenger/src/passenger_mirror_sensors.h) | `PASSENGER_SENSOR_STA_MAC` sets its own station address at startup | `ESPNOW_CHANNEL` |
-| [Driver](../src/mirror_config.h) | `RIGHT_SENSOR_NODE_MAC` identifies its peer | `ESPNOW_CHANNEL` |
-| [Sniffer](include/sniffer_config.h) | `PASSENGER_MAC` filters frames by sender | `WIFI_CHANNEL` |
+- **[Passenger sensor transmitter](../../passenger/src/passenger_mirror_sensors.h)** — `PASSENGER_SENSOR_STA_MAC` sets its own station address at startup. Set the channel with `ESPNOW_CHANNEL`.
+- **[Driver controller](../src/mirror_config.h)** — `RIGHT_SENSOR_NODE_MAC` identifies the passenger board. Set the channel with `ESPNOW_CHANNEL`.
+- **[Sniffer](include/sniffer_config.h)** — `PASSENGER_MAC` filters frames by sender. Set the channel with `WIFI_CHANNEL`.
 
 Leave the driver and sniffer boards’ own MAC addresses unchanged. For an existing installation, copy the passenger address and channel into the sniffer configuration and flash only the spare board.
 

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1110" viewBox="0 0 1620 1110"><title>IONIQ 5 N passenger mirror sensor module — as-built schematic</title><desc>As-built schematic: OEM ambient-light LIN Y harness, TJA1021 activity sensing, TLP222A buck power control and ESP32-S3 ADC input. Based on confirmed wiring and firmware.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1110" viewBox="0 0 1620 1110"><title>IONIQ 5 N passenger sensor transmitter — reference schematic</title><desc>Reference schematic for OEM ambient-light LIN Y harness, TJA1021 activity sensing, TLP222A buck power control and ESP32-S3 ADC input. TXD shows the recommended receive-only connection.</desc>
 <rect x="0" y="0" width="1620" height="1110" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5" />
-<text x="35" y="51" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#17212e">IONIQ 5 N  |  Passenger mirror sensor module</text>
-<text x="35" y="85" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#526272">Passenger sensor module · LIN wake / power cut · ESP-NOW · 2-axis ADC</text>
+<text x="35" y="51" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#17212e">IONIQ 5 N  |  Passenger sensor transmitter</text>
+<text x="35" y="85" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#526272">Passenger sensor transmitter · LIN wake / power cut · ESP-NOW · 2-axis ADC</text>
 <rect x="1240" y="23" width="345" height="46" rx="7" fill="#e8f3ed" stroke="#a5c9b2" stroke-width="1.5" />
-<text x="1412" y="52" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#2e7050">As-built schematic · Rev. 1.0</text>
+<text x="1412" y="52" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#2e7050">Reference schematic · Rev. 1.0</text>
 <rect x="35" y="112" width="550" height="270" rx="12" fill="#f7fafb" stroke="#bac6cf" stroke-width="1.5" />
 <text x="55" y="148" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17212e">1. OEM ambient-light Y harness</text>
 <line x1="55" y1="161" x2="565" y2="161" stroke="#bac6cf" stroke-width="1" stroke-linecap="round" />
@@ -142,7 +142,7 @@
 <text x="183" y="839" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">C1 100nF</text>
 <circle cx="166" cy="805" r="4" fill="#263645"/>
 <text x="300" y="814" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">WAKE_N: tied to VBAT · R2: 3.3V pull-up</text>
-<text x="300" y="841" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">TXD held HIGH (wiring detail omitted)</text>
+<text x="300" y="841" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">TXD HIGH recommended for receive-only</text>
 <text x="300" y="868" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#526272">RXD = PCNT input / no LIN transmission</text>
 <rect x="815" y="400" width="770" height="500" rx="12" fill="#f7fafb" stroke="#bac6cf" stroke-width="1.5" />
 <text x="835" y="436" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17212e">4. ESP32-S3 / position sensor ADC</text>
@@ -226,6 +226,6 @@
 <text x="55" y="979" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#17212e">• Matching net labels and GND are electrically connected. The mirror motor and OEM motor control circuit are separate.</text>
 <text x="55" y="1007" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#17212e">• Firmware: GPIO6 (H), GPIO5 (V), GPIO10 (RXD), GPIO9 (SLP_N), GPIO21 (status LED). Based on the installed module.</text>
 <text x="55" y="1035" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#9b6408">• This documents a personal DIY build; automotive transient protection, component ratings, inrush current and functional safety certification are not validated.</text>
-<text x="35" y="1092" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#526272">IONIQ 5 N mirror position control · Passenger module   |   Rev. 1.0</text>
+<text x="35" y="1092" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#526272">IONIQ 5 N mirror position control · Passenger sensor transmitter   |   Rev. 1.0</text>
 <text x="1585" y="1092" font-family="'Malgun Gothic','Noto Sans CJK KR',Arial,sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#526272">Datasheets: NXP TJA1021 / Toshiba TLP222A</text>
 </svg>

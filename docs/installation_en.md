@@ -18,7 +18,7 @@ Twisting the blade just under the exposed edge can leave visible dents. On this 
 
 ## Replacing the actuator
 
-Disconnect the original three-pin motor connector. Apart from the connector, the position-sensing actuators used on this car are identical in external shape to the original motor-only actuators, so they fit easily without mechanical modification. The vehicle-side harnesses plug into the factory connectors. Inside each mirror, I could not source a mating connector for the original plug, so I spliced the three original motor wires to the motor leads from the new eight-pin connector and soldered the wire joints.
+Record the side and wire orientation before disconnecting the original three-pin motor connector. Apart from the connector, the position-sensing actuators used on this car are identical in external shape to the original motor-only actuators, so they fit easily without mechanical modification. The vehicle-side harnesses plug into the factory connectors. I kept the original three-pin connector for future use. About 4 cm behind it, I soldered branches onto the three motor wires and ran roughly 8 cm of wire from each splice to the new eight-pin connector. I also added four position sensor wires to the new connector. See the [actuator pinouts](../driver/hardware_en.md#3-position-sensing-mirror-actuator-pinouts).
 
 The common terminals differ between sides. Check the viewing direction and the correct row in the [pinout table](../driver/hardware_en.md). The circled numbers in the photos identify parts only.
 
@@ -55,7 +55,7 @@ The driver-side approach would also work on the passenger side. At the time of t
 
 ## Door connections and checks before refitting the trim
 
-The individual D01 pin assignments within the sensor supply pair (3.3V and GND) and signal pair (horizontal and vertical) were not recorded. Identify each wire on the actual harness before connecting power. On the passenger side, D51 supplies power and the LIN activity signal. The position sensor connects to the passenger board.
+On the driver side, you can choose the order within each D01 pair. Before applying power, check that 3.3 V, GND, horizontal and vertical each match across the connector. On the passenger side, D51 supplies power and the LIN signal. Connect the sensor wires to the passenger board.
 
 1. Follow the [first checks in the car](../driver/README_EN.md#first-checks-in-the-car) before refitting the trim.
 2. Check [passenger sensor axes and voltage trends](../driver/README_EN.md#passenger-feedback) with the manual controls before testing automatic movement.

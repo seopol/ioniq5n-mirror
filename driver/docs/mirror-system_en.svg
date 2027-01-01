@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="656" viewBox="0 0 1000 656" role="img" aria-labelledby="title desc">
 <title id="title">IONIQ 5 N mirror control and feedback</title>
-<desc id="desc">The driver sends CAN commands to the OEM motor controller. Each board reads its local sensors and the passenger sends readings over ESP-NOW.</desc>
+<desc id="desc">The driver sends CAN commands to the OEM motor controllers. Each board reads its local sensors and the passenger sends readings over ESP-NOW.</desc>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ced9e7" d="M0 0L10 5 0 10Z"/></marker>
   <marker id="radio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#f5c775" d="M0 0L10 5 0 10Z"/></marker>
@@ -26,7 +26,7 @@
 <text x="175" y="211">ESP32-S3</text>
 <text x="175" y="240" class="note">Targets, control and trim</text>
 <rect x="685" y="146" width="280" height="114" rx="12" fill="#103b39" stroke="#52ceba" stroke-width="2"/>
-<text x="825" y="181" class="head mint">Passenger module</text>
+<text x="825" y="181" class="head mint" style="font-size:16px">Passenger sensor transmitter</text>
 <text x="825" y="211">ESP32-S3</text>
 <text x="825" y="240" class="note">Sensors and power</text>
 <text x="500" y="125" class="head gold">ESP-NOW</text>
@@ -37,7 +37,7 @@
 <path class="wire" d="M257 260V315H500V349"/>
 <text x="400" y="303" class="note">CAN command</text>
 <rect x="350" y="351" width="300" height="62" rx="10" class="box"/>
-<text x="500" y="390" class="head">OEM mirror module</text>
+<text x="500" y="390" class="head" style="font-size:19px">OEM mirror modules</text>
 <path class="wire" d="M440 413V452H362V543"/>
 <path class="wire" d="M560 413V452H638V543"/>
 <text x="500" y="459" class="note">Motor drive</text>
