@@ -57,7 +57,7 @@ The driver controller reads its own mirror’s sensors directly and receives the
 
 **Daily use** — I use this version in my car. ESP-NOW and CAN communication, profile changes, reverse tilt and repeated returns have all worked reliably in daily use.
 
-https://github.com/user-attachments/assets/68f6cbd0-5181-44f2-9ed0-e0444786dafa
+https://github.com/user-attachments/assets/e658d20d-c736-4db8-bc49-999fe01c94b4
 
 > **Demo note** — I increased the horizontal travel beyond my usual setting so you can clearly see both horizontal and vertical movement. You can adjust and save the normal and reverse positions separately.
 
